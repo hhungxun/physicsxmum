@@ -30,8 +30,8 @@ export const CAMP = {
   eligibility: 'High school students',
 
   teamSize: 3,
-  registrationCloses: 'Sunday 8 November 2026',
-  registrationClosesShort: '8 Nov 2026',
+  registrationCloses: 'Friday 13 November 2026',
+  registrationClosesShort: '13 Nov 2026',
   headcountDeadline: '23 November 2026',
 
   formUrl: 'https://forms.gle/4brcswfae7emJ6Jv6',
