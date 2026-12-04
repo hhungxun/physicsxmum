@@ -352,6 +352,63 @@
     color: rgba(20, 33, 61, 0.7); border-top: 2px dashed rgba(20, 33, 61, 0.25);
   }
 
+  .card, table.excel tbody tr {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 120px;
+  }
+  .sheet-scroll { -webkit-overflow-scrolling: touch; }
+
+  /* MOBILE UX & PERFORMANCE (<= 768px) */
+  @media (max-width: 768px) {
+    .hero-inner { padding: 12px 12px 10px; gap: 8px; }
+    .brand-row { gap: 5px; margin-bottom: 4px; }
+    .pill-tag { font-size: 0.62rem; padding: 2px 7px; border-width: 1.5px; box-shadow: 1px 1px 0 var(--camp-ink); }
+    .brand-title { font-size: 1.25rem; text-shadow: 2px 2px 0 var(--camp-ink); }
+    .hero-sub { display: none; }
+    .tabs {
+      width: 100%;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 4px;
+      gap: 4px;
+      box-shadow: 2px 2px 0 var(--camp-ink);
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { flex: 0 0 auto; padding: 6px 10px; font-size: 0.76rem; white-space: nowrap; }
+
+    .wrap { padding: 10px 10px 48px; }
+    .controls {
+      position: static;
+      padding: 9px 10px;
+      margin-bottom: 12px;
+      box-shadow: 3px 3px 0 rgba(20, 33, 61, 0.2);
+    }
+    .ctrl-row { gap: 6px; }
+    .ctrl-row + .ctrl-row { margin-top: 7px; padding-top: 7px; }
+    .chips {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      max-width: 100%;
+      padding-bottom: 2px;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip { flex: 0 0 auto; font-size: 0.75rem; padding: 4px 10px; box-shadow: none; }
+    .search { max-width: 100%; flex: 1 1 100%; font-size: 0.85rem; }
+    .summary-strip { grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 12px; }
+    .stat-card { padding: 8px 10px; box-shadow: 2px 2px 0 rgba(20, 33, 61, 0.18); }
+    .stat-num { font-size: 1.08rem; }
+    .card { padding: 10px 11px; border-left-width: 6px; box-shadow: 2px 2px 0 rgba(20, 33, 61, 0.18); }
+    .role-row { flex-direction: column; gap: 2px; padding: 5px 8px; }
+    .person-tag { min-width: 0; font-size: 0.76rem; }
+    .round-grid { grid-template-columns: 1fr; padding: 10px; gap: 10px; }
+    .color-grid { grid-template-columns: 1fr; gap: 10px; }
+    .venue-body { padding: 10px; }
+  }
+
   @media print {
     .controls, .tabs, .btn { display: none !important; }
     body { background: #fff !important; }
@@ -759,7 +816,7 @@ const STATUSES = [
 ];
 const BADGE_LABEL = { conflict: "Conflict", unassigned: "Unassigned", check: "Check", ok: "OK" };
 
-let activeView = "excel";
+let activeView = (window.innerWidth <= 768) ? "personal" : "excel";
 let activeDay = "All";
 let activePerson = "All";
 let activeVenue = "All";
@@ -1173,7 +1230,22 @@ document.querySelectorAll("#viewTabs .tab").forEach(t => {
   };
 });
 
-document.getElementById("searchBox").addEventListener("input", e => { query = e.target.value; renderAll(); });
+let searchTimer = null;
+document.getElementById("searchBox").addEventListener("input", e => {
+  query = e.target.value;
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    const app = document.getElementById("app");
+    if (activeView === "labs") return;
+    const blocks = getFilteredBlocks();
+    document.getElementById("stats").textContent = `${blocks.length}/${BLOCKS.length} BLOCKS`;
+    if (activeView === "excel") app.innerHTML = renderExcelView(blocks);
+    else if (activeView === "matrix") app.innerHTML = renderMatrixView(blocks);
+    else if (activeView === "personal") app.innerHTML = renderPersonalView(blocks);
+    else app.innerHTML = renderVenueView(blocks);
+    bindAppEvents();
+  }, 120);
+});
 document.getElementById("printBtn").onclick = () => window.print();
 
 document.getElementById("downloadHtmlBtn").onclick = () => {
@@ -1204,6 +1276,7 @@ document.getElementById("exportCsvBtn").onclick = () => {
   URL.revokeObjectURL(url);
 };
 
+document.querySelectorAll("#viewTabs .tab").forEach(x => x.classList.toggle("active", x.dataset.view === activeView));
 renderAll();
 </script>
 </body>
