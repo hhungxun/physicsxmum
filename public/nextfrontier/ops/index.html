@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>NEXT//FRONTIER 2026 — Master Ops Run-Sheet (Day 1 &amp; Day 2 + Lab Distribution)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --camp-blue: #1b47a8;
+    --camp-blue-deep: #12306f;
+    --camp-blue-mid: #3f6ed0;
+    --camp-lilac: #ebdcfd;
+    --camp-lilac-deep: #cbb4ee;
+    --camp-cream: #fff4dc;
+    --camp-cream-deep: #f4e3bb;
+    --camp-orange: #f5821f;
+    --camp-red: #e03127;
+    --camp-yellow: #ffd429;
+    --camp-ink: #14213d;
+    --camp-mint: #d9f7e8;
+    --camp-sky: #dceeff;
+    --grp-green: #16a34a;
+    --grp-green-bg: #dcfce7;
+    --grp-orange: #ea580c;
+    --grp-orange-bg: #ffedd5;
+    --grp-red: #dc2626;
+    --grp-red-bg: #fee2e2;
+    --grp-blue: #2563eb;
+    --grp-blue-bg: #dbeafe;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--camp-ink);
+    background-color: var(--camp-cream);
+    background-image: radial-gradient(rgba(20, 33, 61, 0.11) 1px, transparent 1px);
+    background-size: 18px 18px;
+    line-height: 1.45;
+  }
+
+  .hero {
+    position: relative;
+    background: radial-gradient(circle at 18% 18%, #3164cc 0%, #1b47a8 48%, #102a63 100%);
+    color: #fff;
+    border-bottom: 3px solid var(--camp-ink);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative; z-index: 2;
+    max-width: 1380px; margin: 0 auto; padding: 18px 18px 16px;
+    display: flex; flex-wrap: wrap; gap: 14px;
+    align-items: center; justify-content: space-between;
+  }
+  .brand-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .pill-tag {
+    display: inline-block;
+    background: var(--camp-yellow); color: var(--camp-ink);
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 800;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 999px;
+    border: 2px solid var(--camp-ink); box-shadow: 2px 2px 0 var(--camp-ink);
+  }
+  .pill-tag--lilac { background: var(--camp-lilac); }
+  .pill-tag--mint { background: var(--camp-mint); }
+
+  .brand-title {
+    margin: 0;
+    font-family: 'Archivo Black', 'Inter', sans-serif;
+    font-size: clamp(1.38rem, 2.8vw, 2rem);
+    letter-spacing: -0.02em; line-height: 1.05;
+    text-shadow: 3px 3px 0 var(--camp-ink);
+  }
+  .brand-title .slash { color: var(--camp-yellow); }
+  .hero-sub { margin-top: 5px; font-size: 0.85rem; color: var(--camp-sky); max-width: 660px; }
+
+  .tabs {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    background: rgba(18, 48, 111, 0.78);
+    border: 2.5px solid var(--camp-ink);
+    padding: 6px; border-radius: 12px;
+    box-shadow: 4px 4px 0 var(--camp-ink);
+  }
+  .tab {
+    border: 2px solid transparent; background: transparent; color: #fff;
+    padding: 7px 13px; border-radius: 8px;
+    font-family: 'Inter', sans-serif; font-size: 0.82rem; font-weight: 800;
+    cursor: pointer; transition: 0.12s;
+  }
+  .tab:hover { background: rgba(255,255,255,0.12); }
+  .tab.active {
+    background: var(--camp-yellow); color: var(--camp-ink);
+    border-color: var(--camp-ink); box-shadow: 2px 2px 0 var(--camp-ink);
+  }
+
+  .wrap { max-width: 1380px; margin: 0 auto; padding: 16px 18px 64px; }
+  .controls {
+    position: sticky; top: 8px; z-index: 30;
+    background: #fffaf0;
+    border: 2.5px solid var(--camp-ink); border-radius: 12px;
+    box-shadow: 4px 4px 0 rgba(20, 33, 61, 0.25);
+    padding: 11px 14px; margin-bottom: 18px;
+  }
+  .controls.hidden { display: none; }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .ctrl-row + .ctrl-row { margin-top: 9px; padding-top: 9px; border-top: 1.5px dashed rgba(20, 33, 61, 0.2); }
+
+  .label {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.06em; color: var(--camp-blue-deep); margin-right: 4px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .chip {
+    border: 2px solid var(--camp-ink); background: #fff; color: var(--camp-ink);
+    padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    cursor: pointer; transition: 0.1s; box-shadow: 2px 2px 0 rgba(20, 33, 61, 0.16);
+  }
+  .chip:hover { background: var(--camp-sky); transform: translateY(-1px); }
+  .chip.active { background: var(--camp-blue); color: #fff; box-shadow: 2px 2px 0 var(--camp-ink); }
+  .chip.day-active { background: var(--camp-ink); color: var(--camp-yellow); }
+  .chip.warn.active { background: var(--camp-orange); color: #fff; }
+  .chip.danger.active { background: var(--camp-red); color: #fff; }
+
+  .search {
+    flex: 1 1 180px; max-width: 280px;
+    background: #fff; border: 2px solid var(--camp-ink); color: var(--camp-ink);
+    border-radius: 999px; padding: 5px 12px; font-size: 0.81rem; font-weight: 500;
+  }
+  .search:focus { outline: none; background: var(--camp-sky); }
+
+  .btn {
+    border: 2px solid var(--camp-ink); background: var(--camp-lilac); color: var(--camp-ink);
+    padding: 5px 11px; border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.73rem; font-weight: 800;
+    text-transform: uppercase; cursor: pointer; box-shadow: 2px 2px 0 var(--camp-ink);
+  }
+  .btn:hover { background: var(--camp-yellow); transform: translate(-1px, -1px); }
+  .btn--mint { background: var(--camp-mint); }
+  .stats { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 800; color: var(--camp-blue-deep); margin-left: auto; }
+
+  .camp-window {
+    border: 2.5px solid var(--camp-ink); background: #fff;
+    border-radius: 12px; overflow: hidden;
+    box-shadow: 5px 5px 0 rgba(20, 33, 61, 0.24);
+  }
+  .camp-window + .camp-window { margin-top: 16px; }
+  .camp-window__bar {
+    background: var(--camp-cream-deep); border-bottom: 2.5px solid var(--camp-ink);
+    padding: 8px 12px; display: flex; align-items: center; gap: 10px;
+  }
+  .camp-window__bar--blue { background: var(--camp-blue); color: #fff; }
+  .camp-window__bar--orange { background: var(--camp-orange); color: #fff; }
+  .camp-window__dots { display: flex; gap: 6px; }
+  .camp-window__dot { width: 11px; height: 11px; border-radius: 50%; border: 1.8px solid var(--camp-ink); }
+  .dot-r { background: var(--camp-red); }
+  .dot-y { background: var(--camp-yellow); }
+  .dot-g { background: #34d399; }
+  .camp-window__address {
+    background: #fff; border: 1.8px solid var(--camp-ink); border-radius: 999px;
+    padding: 3px 12px; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem; font-weight: 700; color: var(--camp-blue-deep);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  .badge {
+    display: inline-block; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem; font-weight: 800; padding: 2px 8px;
+    border-radius: 999px; text-transform: uppercase;
+    border: 1.8px solid var(--camp-ink); white-space: nowrap;
+  }
+  .b-conflict { background: #fecaca; color: #991b1b; }
+  .b-unassigned { background: var(--camp-yellow); color: var(--camp-ink); }
+  .b-check { background: var(--camp-sky); color: var(--camp-blue-deep); }
+  .b-ok { background: var(--camp-mint); color: #065f46; }
+
+  .day-pill {
+    display: inline-block; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 5px;
+    border: 1.5px solid var(--camp-ink); white-space: nowrap;
+  }
+  .day-pill.d1 { background: var(--camp-sky); color: var(--camp-blue-deep); }
+  .day-pill.d2 { background: var(--camp-lilac); color: #581c87; }
+
+  .mono { font-family: 'JetBrains Mono', monospace; font-weight: 800; color: var(--camp-blue); white-space: nowrap; }
+  .pill {
+    display: inline-block; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.71rem; font-weight: 700; padding: 1px 6px; margin: 0 4px 2px 0;
+    border-radius: 5px; background: var(--camp-lilac);
+    border: 1.5px solid var(--camp-ink); color: var(--camp-ink); white-space: nowrap;
+  }
+  .pill.hl { background: var(--camp-yellow); }
+  .pill.miss { background: #fed7aa; color: #9a3412; border-color: var(--camp-orange); }
+
+  .sheet-scroll { overflow-x: auto; }
+  table.excel { width: 100%; border-collapse: collapse; font-size: 0.83rem; min-width: 1040px; }
+  table.excel th {
+    background: var(--camp-blue-deep); color: #fff; text-align: left;
+    padding: 9px 10px; border-bottom: 2.5px solid var(--camp-ink);
+    border-right: 1.5px solid rgba(255,255,255,0.2);
+    font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; text-transform: uppercase;
+    vertical-align: top;
+  }
+  table.excel td {
+    padding: 8px 10px; border-bottom: 1.5px solid rgba(20, 33, 61, 0.16);
+    border-right: 1px solid rgba(20, 33, 61, 0.1); vertical-align: top; background: #fff;
+  }
+  table.excel tbody tr:nth-child(even) td { background: #fffdf7; }
+  table.excel tbody tr:hover td { background: var(--camp-sky); }
+  table.excel tbody tr.done-row td { opacity: 0.5; text-decoration: line-through; }
+  table.excel tbody tr.row-conflict td:first-child { box-shadow: inset 5px 0 0 var(--camp-red); }
+  table.excel tbody tr.row-unassigned td:first-child { box-shadow: inset 5px 0 0 var(--camp-orange); }
+  table.excel tbody tr.row-check td:first-child { box-shadow: inset 5px 0 0 var(--camp-blue-mid); }
+  table.excel tbody tr.row-ok td:first-child { box-shadow: inset 5px 0 0 #16a34a; }
+
+  .col-filter {
+    display: block; width: 100%; margin-top: 5px;
+    background: #fff; color: var(--camp-ink);
+    border: 1.8px solid var(--camp-ink); border-radius: 6px;
+    padding: 3px 5px; font-family: 'Inter', sans-serif; font-size: 0.73rem; font-weight: 700;
+  }
+
+  table.matrix { width: 100%; border-collapse: collapse; font-size: 0.75rem; min-width: 1420px; }
+  table.matrix th {
+    background: var(--camp-blue-deep); color: #fff; padding: 8px 6px;
+    border: 1.5px solid var(--camp-ink); font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem; text-align: center; white-space: nowrap;
+  }
+  table.matrix th:first-child, table.matrix td:first-child {
+    position: sticky; left: 0; z-index: 2; text-align: left; min-width: 185px;
+  }
+  table.matrix td:first-child { background: #fffaf0; border-right: 2.5px solid var(--camp-ink); }
+  table.matrix td { padding: 6px 7px; border: 1px solid rgba(20, 33, 61, 0.2); vertical-align: top; background: #fff; }
+  table.matrix td.cell-active { background: var(--camp-sky); font-weight: 500; }
+  table.matrix td.cell-conflict { background: #fee2e2; color: #991b1b; font-weight: 700; }
+  table.matrix td.cell-unassigned { background: #fef3c7; color: #92400e; font-weight: 700; }
+  table.matrix td.cell-empty { color: #cbd5e1; text-align: center; }
+
+  .summary-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .stat-card {
+    background: #fff; border: 2.5px solid var(--camp-ink); border-radius: 10px;
+    padding: 10px 13px; box-shadow: 3px 3px 0 rgba(20, 33, 61, 0.22);
+  }
+  .stat-card--cream { background: var(--camp-cream-deep); }
+  .stat-card--lilac { background: var(--camp-lilac); }
+  .stat-card--mint { background: var(--camp-mint); }
+  .stat-num { font-family: 'Archivo Black', sans-serif; font-size: 1.25rem; color: var(--camp-blue-deep); line-height: 1.15; }
+  .stat-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.67rem; font-weight: 800; color: var(--camp-ink); text-transform: uppercase; margin-top: 3px; }
+
+  .timeline { display: flex; flex-direction: column; gap: 11px; }
+  .card {
+    background: #fff; border: 2.5px solid var(--camp-ink); border-left: 8px solid var(--camp-blue);
+    border-radius: 12px; padding: 12px 14px; box-shadow: 4px 4px 0 rgba(20, 33, 61, 0.2);
+  }
+  .card.conflict { border-left-color: var(--camp-red); }
+  .card.unassigned { border-left-color: var(--camp-orange); }
+  .card.check { border-left-color: var(--camp-blue-mid); }
+  .card.ok { border-left-color: #16a34a; }
+  .card.done { opacity: 0.52; }
+  .card-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .venue-inline { font-size: 0.81rem; font-weight: 600; color: #475569; }
+  .title { font-weight: 900; font-size: 1rem; margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+  input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--camp-blue); cursor: pointer; }
+  .roles { display: flex; flex-direction: column; gap: 5px; margin-bottom: 6px; }
+  .role-row {
+    display: flex; gap: 10px; align-items: baseline; font-size: 0.85rem;
+    padding: 5px 9px; border-radius: 8px; background: #fffaf0;
+    border: 1.5px solid rgba(20, 33, 61, 0.16);
+  }
+  .role-row.highlight { background: var(--camp-yellow); border: 2px solid var(--camp-ink); font-weight: 700; }
+  .person-tag { font-family: 'JetBrains Mono', monospace; font-weight: 800; min-width: 92px; color: var(--camp-blue-deep); flex-shrink: 0; }
+  .person-tag.missing { color: #b45309; }
+  .flag {
+    font-size: 0.8rem; font-weight: 600; padding: 7px 10px;
+    border-radius: 8px; margin-top: 7px; border: 2px solid var(--camp-ink);
+  }
+  .flag.conflict { background: #fee2e2; color: #991b1b; }
+  .flag.unassigned { background: #fef3c7; color: #92400e; }
+  .flag.check { background: var(--camp-sky); color: var(--camp-blue-deep); }
+  .venue-body { padding: 14px; background: #fffdf7; }
+
+  /* LAB DISTRIBUTION TAB */
+  .color-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .color-card {
+    border: 2.5px solid var(--camp-ink); border-radius: 12px; overflow: hidden;
+    background: #fff; box-shadow: 4px 4px 0 rgba(20, 33, 61, 0.22);
+  }
+  .color-head {
+    padding: 9px 12px; border-bottom: 2.5px solid var(--camp-ink);
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: 'Archivo Black', sans-serif; font-size: 0.95rem; color: #fff;
+  }
+  .ch-green { background: var(--grp-green); }
+  .ch-orange { background: var(--grp-orange); }
+  .ch-red { background: var(--grp-red); }
+  .ch-blue { background: var(--grp-blue); }
+  .color-body { padding: 10px 12px; font-size: 0.83rem; }
+  .team-sub { font-weight: 800; color: var(--camp-blue-deep); margin: 6px 0 3px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; }
+  .camper-list { list-style: none; padding: 0; margin: 0 0 6px; }
+  .camper-list li { padding: 2px 0; border-bottom: 1px dashed rgba(20,33,61,0.14); }
+  .camper-list li:last-child { border-bottom: none; }
+  .removed-note {
+    margin-top: 6px; padding: 5px 8px; border-radius: 6px;
+    background: #f1f5f9; border: 1.5px dashed #64748b;
+    font-size: 0.75rem; color: #475569; text-decoration: line-through;
+  }
+  .round-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; padding: 14px; background: #fffdf7; }
+  .lab-box {
+    border: 2.5px solid var(--camp-ink); border-radius: 10px; background: #fff; padding: 12px 14px;
+    box-shadow: 3px 3px 0 rgba(20, 33, 61, 0.16);
+  }
+  .lab-box h3 { margin: 0 0 4px; font-family: 'Archivo Black', sans-serif; font-size: 1rem; color: var(--camp-blue-deep); }
+  .lab-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 700; color: #475569; margin-bottom: 10px; }
+  .grp-row { padding: 8px 10px; border-radius: 8px; border: 2px solid var(--camp-ink); margin-bottom: 8px; font-size: 0.84rem; }
+  .grp-row.g-green { background: var(--grp-green-bg); }
+  .grp-row.g-orange { background: var(--grp-orange-bg); }
+  .grp-row.g-red { background: var(--grp-red-bg); }
+  .grp-row.g-blue { background: var(--grp-blue-bg); }
+  .grp-title { font-weight: 900; margin-bottom: 3px; display: flex; justify-content: space-between; gap: 6px; }
+  .grp-names { font-size: 0.79rem; color: #1e293b; }
+  .switch-banner {
+    margin: 14px 0; background: var(--camp-yellow); color: var(--camp-ink);
+    border: 2.5px solid var(--camp-ink); border-radius: 10px;
+    padding: 10px 14px; text-align: center;
+    font-family: 'Archivo Black', sans-serif; font-size: 0.96rem;
+    box-shadow: 4px 4px 0 var(--camp-ink);
+  }
+  .opt-note {
+    margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+    background: #fffaf0; border: 1.8px dashed var(--camp-ink); font-size: 0.78rem;
+  }
+
+  .empty { text-align: center; padding: 40px; font-weight: 700; color: #64748b; }
+  footer {
+    max-width: 1380px; margin: 24px auto 0; padding: 12px 18px 28px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.74rem;
+    color: rgba(20, 33, 61, 0.7); border-top: 2px dashed rgba(20, 33, 61, 0.25);
+  }
+
+  @media print {
+    .controls, .tabs, .btn { display: none !important; }
+    body { background: #fff !important; }
+    .hero { background: #12306f !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card, .camp-window, .color-card, .lab-box { box-shadow: none !important; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="brand-row">
+        <span class="pill-tag">SAT 5 – SUN 6 DEC 2026</span>
+        <span class="pill-tag pill-tag--lilac">XMUM PHYSC OPS</span>
+        <span class="pill-tag pill-tag--mint">FINAL CONFIRMED v2</span>
+      </div>
+      <h1 class="brand-title">NEXT<span class="slash">//</span>FRONTIER MASTER RUN-SHEET</h1>
+      <div class="hero-sub">Day 1 &amp; Day 2 live schedule (D6 LY3 · A3 Mini Library · Full Photo Roster) — switch between Excel Table, Crew Matrix, Personal View, Venue View &amp; Lab Distribution.</div>
+    </div>
+    <nav class="tabs" id="viewTabs">
+      <button class="tab active" data-view="excel">Excel Table</button>
+      <button class="tab" data-view="matrix">Crew Matrix</button>
+      <button class="tab" data-view="personal">Personal View</button>
+      <button class="tab" data-view="venue">Venue View</button>
+      <button class="tab" data-view="labs">Lab Distribution</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="controls" id="filterBar">
+    <div class="ctrl-row">
+      <span class="label">Day</span>
+      <div class="chips" id="dayChips"></div>
+      <span class="label" style="margin-left:10px;" id="primaryFilterLabel">Person</span>
+      <div class="chips" id="primaryChips"></div>
+    </div>
+    <div class="ctrl-row">
+      <span class="label">Status</span>
+      <div class="chips" id="statusChips"></div>
+      <input id="searchBox" class="search" type="search" placeholder="Search activity, person, venue, note..." />
+      <button class="btn" id="exportCsvBtn">CSV</button>
+      <button class="btn btn--mint" id="downloadHtmlBtn">Download HTML</button>
+      <button class="btn" id="printBtn">Print</button>
+      <div class="stats" id="stats"></div>
+    </div>
+  </div>
+
+  <main id="app">
+    <div class="camp-window">
+      <div class="camp-window__bar">
+        <div class="camp-window__dots"><span class="camp-window__dot dot-r"></span><span class="camp-window__dot dot-y"></span><span class="camp-window__dot dot-g"></span></div>
+        <div class="camp-window__address">next//frontier/master-ops/day1-day2.xlsx (Download &amp; open in browser for interactive tabs)</div>
+      </div>
+      <div class="sheet-scroll">
+        <table class="excel">
+          <thead>
+            <tr>
+              <th style="width:44px;text-align:center;">Done</th>
+              <th style="width:66px;">Day</th>
+              <th style="width:108px;">Time</th>
+              <th style="width:210px;">Activity</th>
+              <th style="width:170px;">Venue</th>
+              <th style="width:320px;">Assigned Crew &amp; Tasks</th>
+              <th style="width:110px;">Status</th>
+              <th>Flags / Action Needed</th>
+            </tr>
+          </thead>
+          <tbody>
+      <tr class="row-check">
+        <td style="text-align:center;"><input type="checkbox" data-id="D1-00" /></td>
+        <td><span class="day-pill d1">DAY 1</span></td>
+        <td class="mono">ALL DAY–SAT</td>
+        <td><strong>Poster Stand Check w/ Dr. Siti (Backup: Whiteboards + Tape)</strong></td>
+        <td>Campus / A4#G09</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">HX</span> <span>Confirm w/ Dr. Siti on poster stands; prep whiteboard + gluetack/tape backup if needed</span></div></td>
+        <td><span class="badge b-check">Check</span></td>
+        <td style="font-weight:500;color:#334155;">HX to confirm with Dr. Siti if poster stands arrived. If NOT -&gt; trigger backup: big whiteboards + gluetack/tape.</td>
+      </tr>
+      <tr class="row-ok">
+        <td style="text-align:center;"><input type="checkbox" data-id="D1-01" /></td>
+        <td><span class="day-pill d1">DAY 1</span></td>
+        <td class="mono">07:30–08:30</td>
+        <td><strong>Wake-Up, Breakfast Pickup &amp; Delivery, Dorm Note-Down</strong></td>
+        <td>IAEC Hotel</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">HX</span> <span>Wake Dhev up + pick up &amp; send food to IAEC + note down dorms (w/ ZiQi)</span></div><div style="margin-bottom:3px;"><span class="pill ">ZiQi</span> <span>Note down everyone&#x27;s dorms (w/ HX)</span></div><div style="margin-bottom:3px;"><span class="pill ">Dr. Fly</span> <span>Prep and pay</span></div><div style="margin-bottom:3px;"><span class="pill ">Dhev</span> <span>Wake up &amp; get ready</span></div></td>
+        <td><span class="badge b-ok">OK</span></td>
+        <td style="font-weight:500;color:#334155;">Confirmed: HX picks up &amp; sends breakfast to IAEC. ZiQi + HX note down everyone&#x27;s dorms.</td>
+      </tr>
+      <tr class="row-check">
+        <td style="text-align:center;"><input type="checkbox" data-id="D1-02" /></td>
+        <td><span class="day-pill d1">DAY 1</span></td>
+        <td class="mono">08:30–09:45</td>
+        <td><strong>Registration, Bag Drop &amp; A3#602 Prep (1-Lift Rule)</strong></td>
+        <td>IAEC Lobby → A3 Lift (1 Lift) → A3#602</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">HX</span> <span>Registration at IAEC (w/ ZiQi) — remind campers to take out small towel before bag drop!</span></div><div style="margin-bottom:3px;"><span class="pill ">ZiQi</span> <span>Registration at IAEC (w/ HX) — remind campers to take out small towel before bag drop!</span></div><div style="margin-bottom:3px;"><span class="pill ">Dek Hao</span> <span>Hotel Usher (IAEC → A3 Lift, USE ONE LIFT, msg Dhev to guide to 602)</span></div><div style="margin-bottom:3px;"><span class="pill ">Kim</span> <span>Hotel Usher (IAEC → A3 Lift, USE ONE LIFT, msg Dhev to guide to 602)</span></div><div style="margin-bottom:3px;"><span class="pill ">Dhev</span> <span>Prep A3#602 + receive Prof. Tomasz + give Paterek kids Blue lanyards + guide 6F lift batches</span></div><div style="margin-bottom:3px;"><span class="pill ">Dr. Fly</span> <span>Prep A3#602 + host Prof. Tomasz</span></div><div style="margin-bottom:3px;"><span class="pill ">Yufei</span> <span>Photographer (09:00–12:00: Check-in &amp; Registration)</span></div></td>
+        <td><span class="badge b-check">Check</span></td>
+        <td style="font-weight:500;color:#334155;">REMINDER BEFORE BAG DROP: Tell every camper to take out a SMALL TOWEL (for afternoon Water Games) before leaving bags at IAEC! Dhev gives Paterek kids (Julian &amp; Mila) Blue lanyards. 1-Lift Rule: post 6F sign (&#x27;→ A3#602&#x27;) &amp; relay-escort batches.</td>
+      </tr>
+      <tr class="row-ok">
+        <td style="text-align:center;"><input type="checkbox" data-id="D1-03" /></td>
+        <td><span class="day-pill d1">DAY 1</span></td>
+        <td class="mono">09:45–10:30</td>
+        <td><strong>Opening Ceremony &amp; Briefing</strong></td>
+        <td>A3#602 (ZiQi @ IAEC Late Reg)</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">Dhev</span> <span>Emcee &amp; Briefing</span></div><div style="margin-bottom:3px;"><span class="pill ">HX</span> <span>Standby</span></div><div style="margin-bottom:3px;"><span class="pill ">Kim</span> <span>Standby</span></div><div style="margin-bottom:3px;"><span class="pill ">Dek Hao</span> <span>Usher &amp; seating</span></div><div style="margin-bottom:3px;"><span class="pill ">Yufei</span> <span>Photographer (09:00–12:00: Opening Speech &amp; Team Splitting)</span></div><div style="margin-bottom:3px;"><span class="pill ">ZiQi</span> <span>Stay at IAEC hotel for late registration + lock bags</span></div></td>
+        <td><span class="badge b-ok">OK</span></td>
+        <td style="font-weight:500;color:#334155;">Confirm all 22 camper bags are locked in IAEC storage before ZiQi leaves hotel.</td>
+      </tr>
+      <tr class="row-ok">
+        <td style="text-align:center;"><input type="checkbox" data-id="D1-04" /></td>
+        <td><span class="day-pill d1">DAY 1</span></td>
+        <td class="mono">10:30–12:00</td>
+        <td><strong>Ice-Breaking Game</strong></td>
+        <td>A3#602</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">Kim</span> <span>Facilitator (holds mic after 11:50)</span></div><div style="margin-bottom:3px;"><span class="pill ">Dhev</span> <span>Facilitator (leaves at 11:50 for early lunch)</span></div><div style="margin-bottom:3px;"><span class="pill ">Dek Hao</span> <span>Facilitator</span></div><div style="margin-bottom:3px;"><span class="pill ">Yufei</span> <span>Photographer (09:00–12:00: Ice-Breaking)</span></div></td>
+        <td><span class="badge b-ok">OK</span></td>
+        <td style="font-weight:500;color:#334155;">Dhev leaves early at 11:50 for lunch—Kim holds mic to wrap at 12:00.</td>
+      </tr>
+      <tr class="row-ok">
+        <td style="text-align:center;"><input type="checkbox" data-id="D1-05" /></td>
+        <td><span class="day-pill d1">DAY 1</span></td>
+        <td class="mono">12:00–13:00</td>
+        <td><strong>Day 1 Lunch (Leave Canteen 12:45 Sharp)</strong></td>
+        <td>D6 Canteen (LY3)</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">Dhev</span> <span>Lunch lead at D6 (LY3) + enforce 12:45 cutoff</span></div><div style="margin-bottom:3px;"><span class="pill ">Dek Hao</span> <span>Escort campers A3 → D6 (LY3)</span></div><div style="margin-bottom:3px;"><span class="pill ">Kim</span> <span>Escort to lunch, then head straight to B1 by 13:00</span></div><div style="margin-bottom:3px;"><span class="pill ">Momo</span> <span>Photographer (12:00–15:00: Lunch coverage)</span></div></td>
+        <td><span class="badge b-ok">OK</span></td>
+        <td style="font-weight:500;color:#334155;">Confirmed venue: D6 (LY3). Leave canteen by 12:45 sharp so campers are seated in A3 Mini Library by 12:55.</td>
+      </tr>
+      <tr class="row-ok">
+        <td style="text-align:center;"><input type="checkbox" data-id="D1-06" /></td>
+        <td><span class="day-pill d1">DAY 1</span></td>
+        <td class="mono">13:00–14:00</td>
+        <td><strong>Academic Talks (Prof. Paterek &amp; Dr. Eu) + 13:55 Group Photo</strong></td>
+        <td>A3 Mini Library</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">HX</span> <span>At A3 Mini Library by 13:00 to host Dr. Eu, Prof. Paterek &amp; Ray</span></div><div style="margin-bottom:3px;"><span class="pill ">Ray</span> <span>Emcee + timing (at venue 13:00; Bilingual Host Script v2)</span></div><div style="margin-bottom:3px;"><span class="pill ">Dhev</span> <span>Bring campers to A3 Mini Library by 12:55</span></div><div style="margin-bottom:3px;"><span class="pill ">Dek Hao</span> <span>Co-escort to A3 Mini Library (replaces Kim)</span></div><div style="margin-bottom:3px;"><span class="pill ">Momo</span> <span>Photographer (12:00–15:00: Talks &amp; 13:55 Speaker Group Photo)</span></div></td>
+        <td><span class="badge b-ok">OK</span></td>
+        <td style="font-weight:500;color:#334155;">Confirmed venue: A3 Mini Library (13:00 sharp). Dhev + Dek Hao handle camper escort (Kim goes straight to B1). Momo shoots 13:55 Group Photo.</td>
+      </tr>
+      <tr class="row-check">
+        <td style="text-align:center;"><input type="checkbox" data-id="D1-07" /></td>
+        <td><span class="day-pill d1">DAY 1</span></td>
+        <td class="mono">13:00–14:30</td>
+        <td><strong>Station &amp; Water Games Setup</strong></td>
+        <td>Block B1 (front of Sapid)</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">Kim</span> <span>Set up games at Block B1 from 13:00</span></div><div style="margin-bottom:3px;"><span class="pill miss">Unassigned</span> <span>Named Gamemasters</span></div></td>
+        <td><span class="badge b-check">Check</span></td>
+        <td style="font-weight:500;color:#334155;">Kim goes straight to B1 from 13:00 (no longer double-booked w/ A3 escort). Confirm Gamemaster names.</td>
+      </tr>
+      <tr class="row-unassigned">
+        <td style="text-align:center;"><input type="checkbox" data-id="D1-08" /></td>
+        <td><span class="day-pill d1">DAY 1</span></td>
+        <td class="mono">14:30–16:30</td>
+        <td><strong>Station &amp; Water Games</strong></td>
+        <td>Block B1 (front of Sapid)</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">Kim</span> <span>Run games w/ Gamemasters</span></div><div style="margin-bottom:3px;"><span class="pill ">Ray</span> <span>Standby at B1 in front of Sapid</span></div><div style="margin-bottom:3px;"><span class="pill ">HX</span> <span>Standby</span></div><div style="margin-bottom:3px;"><span class="pill ">Momo</span> <span>Photographer (14:30–15:00 ONLY — leaves at 15:00!)</span></div><div style="margin-bottom:3px;"><span class="pill miss">Unassigned</span> <span>Photographer cover 15:00–16:30 + Named Facis + Gamemasters + First Aid</span></div></td>
+        <td><span class="badge b-unassigned">Unassigned</span></td>
+        <td style="font-weight:500;color:#92400e;">PHOTO GAP (15:00–16:30): Momo is only available until 15:00 &amp; Xinyi starts 16:30—ask Xinyi to come early at 15:00 OR assign a backup phone shooter for Water Games! Also name Facis &amp; Gamemasters.</td>
+      </tr>
+      <tr class="row-unassigned">
+        <td style="text-align:center;"><input type="checkbox" data-id="D1-09" /></td>
+        <td><span class="day-pill d1">DAY 1</span></td>
+        <td class="mono">16:30–17:45</td>
+        <td><strong>IAEC Check-In, Shower &amp; Change → Short Campus Walk</strong></td>
+        <td>IAEC Hotel → Campus</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">Xinyi</span> <span>Photographer (16:30–19:30: Post-games, Campus Walk &amp; Dinner)</span></div><div style="margin-bottom:3px;"><span class="pill miss">Unassigned</span> <span>2 Facilitators (incl. 1 Female Crew for Rooms 1–4)</span></div></td>
+        <td><span class="badge b-unassigned">Unassigned</span></td>
+        <td style="font-weight:500;color:#92400e;">FLAW: Campers are wet from Water Games! Flip order: Check-in/Shower/Asar prayer FIRST (16:30–17:15), Campus Walk SECOND. Assign 2 Facis incl. 1 Female Crew.</td>
+      </tr>
+      <tr class="row-check">
+        <td style="text-align:center;"><input type="checkbox" data-id="D1-10" /></td>
+        <td><span class="day-pill d1">DAY 1</span></td>
+        <td class="mono">17:45–18:45</td>
+        <td><strong>Day 1 Dinner &amp; Freshen Up</strong></td>
+        <td>D6 Canteen (LY3)</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">Dhev</span> <span>Dinner &amp; freshen up at D6 (LY3)</span></div><div style="margin-bottom:3px;"><span class="pill ">Kim</span> <span>Dinner &amp; freshen up at D6 (LY3)</span></div><div style="margin-bottom:3px;"><span class="pill ">HX</span> <span>Eat early (17:45–18:20), leave 18:25 for A4#G09</span></div><div style="margin-bottom:3px;"><span class="pill ">Xinyi</span> <span>Photographer (16:30–19:30: Dinner coverage)</span></div></td>
+        <td><span class="badge b-check">Check</span></td>
+        <td style="font-weight:500;color:#334155;">CONFIRMED VENUE: D6 (LY3). HX eats early (17:45–18:20) to leave at 18:25 for A4#G09 setup.</td>
+      </tr>
+      <tr class="row-check">
+        <td style="text-align:center;"><input type="checkbox" data-id="D1-11" /></td>
+        <td><span class="day-pill d1">DAY 1</span></td>
+        <td class="mono">18:30–19:00</td>
+        <td><strong>Setup Poster Room A4#G09</strong></td>
+        <td>A4#G09</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">ZiQi</span> <span>Setup A4#G09 + booking screenshot + poster materials</span></div><div style="margin-bottom:3px;"><span class="pill ">HX</span> <span>Setup A4#G09 + poster materials</span></div></td>
+        <td><span class="badge b-check">Check</span></td>
+        <td style="font-weight:500;color:#334155;">Bring A4#G09 booking screenshot + all poster materials + verify weekend unlock / Security (+60 19-348 9999).</td>
+      </tr>
+      <tr class="row-ok">
+        <td style="text-align:center;"><input type="checkbox" data-id="D1-12" /></td>
+        <td><span class="day-pill d1">DAY 1</span></td>
+        <td class="mono">18:45–19:00</td>
+        <td><strong>Camper Escort to Poster Room</strong></td>
+        <td>D6 (LY3) → A4#G09</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">Dhev</span> <span>Escort campers to A4#G09</span></div><div style="margin-bottom:3px;"><span class="pill ">Kim</span> <span>Escort campers to A4#G09</span></div></td>
+        <td><span class="badge b-ok">OK</span></td>
+        <td style="font-weight:500;color:#334155;">—</td>
+      </tr>
+      <tr class="row-ok">
+        <td style="text-align:center;"><input type="checkbox" data-id="D1-13" /></td>
+        <td><span class="day-pill d1">DAY 1</span></td>
+        <td class="mono">19:00–21:00</td>
+        <td><strong>Handmade A3 Poster Making + Telescope Setup</strong></td>
+        <td>A4#G09 (Dhev @ Stargazing Site)</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">HX</span> <span>Handmade A3 poster making</span></div><div style="margin-bottom:3px;"><span class="pill ">ZiQi</span> <span>Handmade A3 poster making</span></div><div style="margin-bottom:3px;"><span class="pill ">Kim</span> <span>Handmade A3 poster making</span></div><div style="margin-bottom:3px;"><span class="pill ">Dhev</span> <span>Setup telescope</span></div><div style="margin-bottom:3px;"><span class="pill ">Xinyi</span> <span>Photographer (19:30–22:30: Poster Making &amp; Telescope Setup)</span></div></td>
+        <td><span class="badge b-ok">OK</span></td>
+        <td style="font-weight:500;color:#334155;">Confirm exact telescope site &amp; whether Dhev needs a helper to carry/guard gear.</td>
+      </tr>
+      <tr class="row-unassigned">
+        <td style="text-align:center;"><input type="checkbox" data-id="D1-14" /></td>
+        <td><span class="day-pill d1">DAY 1</span></td>
+        <td class="mono">21:00–22:30</td>
+        <td><strong>Stargazing Night (or Rain Plan)</strong></td>
+        <td>Stargazing Site / Rain Backup: A4#G09</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">Dhev</span> <span>Lead telescope viewing</span></div><div style="margin-bottom:3px;"><span class="pill ">Xinyi</span> <span>Photographer (19:30–22:30: Stargazing Night)</span></div><div style="margin-bottom:3px;"><span class="pill miss">Unassigned</span> <span>Crowd-control Crew + Confirmed Rain Plan</span></div></td>
+        <td><span class="badge b-unassigned">Unassigned</span></td>
+        <td style="font-weight:500;color:#92400e;">Rain plan still &#x27;(?)&#x27;. Lock A4#G09 backup (Stellarium + astro quiz / poster polish). Wrap by 22:15 for curfew.</td>
+      </tr>
+      <tr class="row-unassigned">
+        <td style="text-align:center;"><input type="checkbox" data-id="D1-15" /></td>
+        <td><span class="day-pill d1">DAY 1</span></td>
+        <td class="mono">22:45–23:00</td>
+        <td><strong>Return to IAEC (23:00 LATEST) &amp; Curfew</strong></td>
+        <td>Field/A4 → IAEC Hotel</td>
+        <td><div style="margin-bottom:3px;"><span class="pill miss">Unassigned</span> <span>Escort + Female Crew for Female Wing curfew headcount</span></div></td>
+        <td><span class="badge b-unassigned">Unassigned</span></td>
+        <td style="font-weight:500;color:#92400e;">Booklet says 22:30 curfew. Assign escort + Female Crew for Rooms 1–4 headcount.</td>
+      </tr>
+      <tr class="row-check">
+        <td style="text-align:center;"><input type="checkbox" data-id="D1-16" /></td>
+        <td><span class="day-pill d1">DAY 1</span></td>
+        <td class="mono">23:00–08:00</td>
+        <td><strong>Overnight Duty / On-Call</strong></td>
+        <td>IAEC Hotel</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">Kim</span> <span>Overnight duty until 03:00</span></div><div style="margin-bottom:3px;"><span class="pill ">Dhev</span> <span>Overnight duty 03:00 – 08:00</span></div><div style="margin-bottom:3px;"><span class="pill miss">Unassigned</span> <span>Female Emergency Contact on standby</span></div></td>
+        <td><span class="badge b-check">Check</span></td>
+        <td style="font-weight:500;color:#334155;">FATIGUE RISK: Kim works until 03:00; Dhev 03:00–08:00 (~3.5h sleep before Day 2 07:30 wake-up!). Add Female Emergency Contact.</td>
+      </tr>
+      <tr class="row-check">
+        <td style="text-align:center;"><input type="checkbox" data-id="D1-17" /></td>
+        <td><span class="day-pill d1">DAY 1</span></td>
+        <td class="mono">23:00–23:30</td>
+        <td><strong>Post-Day 1 Prep: Closing Ceremony Presentation &amp; Day 2 Flow</strong></td>
+        <td>IAEC / Personal Prep</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">HX</span> <span>Prepare Closing Ceremony presentation + review Day 2 flow &amp; room confirmations</span></div></td>
+        <td><span class="badge b-check">Check</span></td>
+        <td style="font-weight:500;color:#334155;">HX: Finalize Closing Ceremony slides/presentation (prizes, thank-yous, feedback QR) &amp; double-check Day 2 lab/judging/closing flow before sleep.</td>
+      </tr>
+      <tr class="row-check">
+        <td style="text-align:center;"><input type="checkbox" data-id="D2-01" /></td>
+        <td><span class="day-pill d2">DAY 2</span></td>
+        <td class="mono">07:30–08:45</td>
+        <td><strong>Wake-Up Knock &amp; Breakfast at IAEC</strong></td>
+        <td>IAEC Hotel</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">HX</span> <span>Wake-Up Knock + give Breakfast at IAEC</span></div><div style="margin-bottom:3px;"><span class="pill ">Dhev</span> <span>Wake-Up Knock + give Breakfast at IAEC</span></div><div style="margin-bottom:3px;"><span class="pill ">Jiaqi</span> <span>Photographer (Sun 07:30–13:00: Breakfast)</span></div></td>
+        <td><span class="badge b-check">Check</span></td>
+        <td style="font-weight:500;color:#334155;">NOTE: Add a female crew member to knock on Female Wing (Rooms 1–4). Jiaqi starts full-day photography at 07:30.</td>
+      </tr>
+      <tr class="row-ok">
+        <td style="text-align:center;"><input type="checkbox" data-id="D2-02" /></td>
+        <td><span class="day-pill d2">DAY 2</span></td>
+        <td class="mono">08:00–08:45</td>
+        <td><strong>Lab Unlock &amp; Final Check (Lab 3 &amp; Lab 4)</strong></td>
+        <td>Block A4 2nd Floor (Lab 3 &amp; Lab 4)</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">Dek Hao</span> <span>Lab unlock &amp; final check</span></div><div style="margin-bottom:3px;"><span class="pill ">Wang Jian</span> <span>Lab unlock &amp; final check</span></div><div style="margin-bottom:3px;"><span class="pill ">Dickson</span> <span>Lab unlock &amp; final check</span></div><div style="margin-bottom:3px;"><span class="pill ">Hui Ru</span> <span>Lab unlock &amp; final check (YDSE / Hall Effect)</span></div><div style="margin-bottom:3px;"><span class="pill ">Momo</span> <span>Lab unlock &amp; final check (YDSE / Hall Effect)</span></div></td>
+        <td><span class="badge b-ok">OK</span></td>
+        <td style="font-weight:500;color:#334155;">Confirm Lab 3 &amp; Lab 4 apparatus ready before campers arrive at 08:45.</td>
+      </tr>
+      <tr class="row-check">
+        <td style="text-align:center;"><input type="checkbox" data-id="D2-03" /></td>
+        <td><span class="day-pill d2">DAY 2</span></td>
+        <td class="mono">08:15–08:30</td>
+        <td><strong>IAEC Check-Out &amp; Luggage Storage at Hotel</strong></td>
+        <td>IAEC Hotel Lobby</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">HX</span> <span>Manage check-out &amp; luggage drop at IAEC</span></div><div style="margin-bottom:3px;"><span class="pill ">Dhev</span> <span>Manage check-out &amp; luggage drop at IAEC</span></div></td>
+        <td><span class="badge b-check">Check</span></td>
+        <td style="font-weight:500;color:#334155;">Collect all room keycards &amp; confirm luggage stored securely at IAEC until 13:00.</td>
+      </tr>
+      <tr class="row-ok">
+        <td style="text-align:center;"><input type="checkbox" data-id="D2-04" /></td>
+        <td><span class="day-pill d2">DAY 2</span></td>
+        <td class="mono">08:30–08:45</td>
+        <td><strong>Walk Campers to A4 2F &amp; Split by Color (12 / 10)</strong></td>
+        <td>IAEC → Block A4 2nd Floor</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">HX</span> <span>Walk campers to A4 2F &amp; split into Lab 3 (Red+Blue) &amp; Lab 4 (Green+Orange)</span></div><div style="margin-bottom:3px;"><span class="pill ">Dhev</span> <span>Walk campers to A4 2F &amp; split into Lab 3 &amp; Lab 4</span></div></td>
+        <td><span class="badge b-ok">OK</span></td>
+        <td style="font-weight:500;color:#334155;">Pure-Color Split (12/10): Lab 3 = Red(6)+Blue(4) [10]; Lab 4 = Green(6)+Orange(6) [12]. See &#x27;Lab Distribution&#x27; tab!</td>
+      </tr>
+      <tr class="row-ok">
+        <td style="text-align:center;"><input type="checkbox" data-id="D2-05" /></td>
+        <td><span class="day-pill d2">DAY 2</span></td>
+        <td class="mono">08:45–10:15</td>
+        <td><strong>Physics Lab Showcase (09:30 Lab 3 ↔ Lab 4 SWITCH)</strong></td>
+        <td>Block A4 2F — Lab 3 &amp; Lab 4</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">Hui Ru</span> <span>Lab 4 YDSE / Hall Effect (2 groups, switch after 20 min)</span></div><div style="margin-bottom:3px;"><span class="pill ">Momo</span> <span>Lab 4 YDSE / Hall Effect (2 groups, switch after 20 min)</span></div><div style="margin-bottom:3px;"><span class="pill ">Dek Hao</span> <span>Lab 3 demonstration / supervision</span></div><div style="margin-bottom:3px;"><span class="pill ">Wang Jian</span> <span>Lab 3 demonstration / supervision</span></div><div style="margin-bottom:3px;"><span class="pill ">Dickson</span> <span>Lab 3 demonstration / supervision</span></div><div style="margin-bottom:3px;"><span class="pill ">Jiaqi</span> <span>Photographer (Sun 07:30–13:00: Physics Labs)</span></div></td>
+        <td><span class="badge b-ok">OK</span></td>
+        <td style="font-weight:500;color:#334155;">Hui Ru &amp; Momo run YDSE/Hall Effect (20-min sub-switch). 09:30 Lab 3 ↔ Lab 4 swap. Jiaqi covers photography.</td>
+      </tr>
+      <tr class="row-check">
+        <td style="text-align:center;"><input type="checkbox" data-id="D2-06" /></td>
+        <td><span class="day-pill d2">DAY 2</span></td>
+        <td class="mono">08:45–10:00</td>
+        <td><strong>Setup Poster Presentation &amp; Judging Area</strong></td>
+        <td>Block A4 (Poster Area)</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">HX</span> <span>Setup poster presentation &amp; judging area</span></div><div style="margin-bottom:3px;"><span class="pill ">Kim</span> <span>Setup poster presentation &amp; judging area</span></div><div style="margin-bottom:3px;"><span class="pill ">Dhev</span> <span>Setup poster presentation &amp; judging area</span></div></td>
+        <td><span class="badge b-check">Check</span></td>
+        <td style="font-weight:500;color:#334155;">Use poster stands (if Dr. Siti confirmed) OR whiteboard + gluetack/tape backup. Set up all 8 team posters.</td>
+      </tr>
+      <tr class="row-check">
+        <td style="text-align:center;"><input type="checkbox" data-id="D2-07" /></td>
+        <td><span class="day-pill d2">DAY 2</span></td>
+        <td class="mono">10:00–10:15</td>
+        <td><strong>Judges Arrive &amp; Distribute Scoring Tables</strong></td>
+        <td>Block A4 (Poster Area)</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">HX</span> <span>Receive judges + distribute scoring tables</span></div><div style="margin-bottom:3px;"><span class="pill ">Dhev</span> <span>Receive judges + distribute scoring tables</span></div></td>
+        <td><span class="badge b-check">Check</span></td>
+        <td style="font-weight:500;color:#334155;">Confirm all judges&#x27; 10:00 arrival on Teams tonight + print scoring rubrics/tables.</td>
+      </tr>
+      <tr class="row-ok">
+        <td style="text-align:center;"><input type="checkbox" data-id="D2-08" /></td>
+        <td><span class="day-pill d2">DAY 2</span></td>
+        <td class="mono">10:15–11:30</td>
+        <td><strong>Poster Presentations &amp; Gallery Walk Judging</strong></td>
+        <td>Block A4 (Poster Area)</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">HX</span> <span>Coordinate judging &amp; collect score sheets</span></div><div style="margin-bottom:3px;"><span class="pill ">Dhev</span> <span>Floor coordination</span></div><div style="margin-bottom:3px;"><span class="pill ">Kim</span> <span>Floor coordination / tally scores</span></div><div style="margin-bottom:3px;"><span class="pill ">Jiaqi</span> <span>Photographer (Sun 07:30–13:00: Poster Presentations &amp; Judging)</span></div></td>
+        <td><span class="badge b-ok">OK</span></td>
+        <td style="font-weight:500;color:#334155;">Collect scoring sheets promptly at 11:30 to tally 1st &amp; 2nd prizes before Closing Ceremony!</td>
+      </tr>
+      <tr class="row-ok">
+        <td style="text-align:center;"><input type="checkbox" data-id="D2-09" /></td>
+        <td><span class="day-pill d2">DAY 2</span></td>
+        <td class="mono">11:30–11:45</td>
+        <td><strong>Group Photo &amp; Walk Students to D6 Lunch</strong></td>
+        <td>A4 → D6 Canteen</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">HX</span> <span>Coordinate group photo + bring students to D6 lunch</span></div><div style="margin-bottom:3px;"><span class="pill ">Dhev</span> <span>Coordinate group photo + bring students to D6 lunch</span></div><div style="margin-bottom:3px;"><span class="pill ">Jiaqi</span> <span>Photographer (Group Photo)</span></div></td>
+        <td><span class="badge b-ok">OK</span></td>
+        <td style="font-weight:500;color:#334155;">—</td>
+      </tr>
+      <tr class="row-ok">
+        <td style="text-align:center;"><input type="checkbox" data-id="D2-10" /></td>
+        <td><span class="day-pill d2">DAY 2</span></td>
+        <td class="mono">11:45–12:15</td>
+        <td><strong>Day 2 Lunch (HX Leaves at 12:00 for Closing Room)</strong></td>
+        <td>D6 Canteen → A4#G01</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">Dhev</span> <span>Supervise camper lunch at D6</span></div><div style="margin-bottom:3px;"><span class="pill ">HX</span> <span>At 12:00 go to A4#G01 to prep Closing Ceremony, prizes &amp; certs</span></div><div style="margin-bottom:3px;"><span class="pill ">Jiaqi</span> <span>Photographer (Sun 07:30–13:00: Lunch)</span></div></td>
+        <td><span class="badge b-ok">OK</span></td>
+        <td style="font-weight:500;color:#334155;">Confirmed Closing Ceremony venue: A4#G01.</td>
+      </tr>
+      <tr class="row-ok">
+        <td style="text-align:center;"><input type="checkbox" data-id="D2-11" /></td>
+        <td><span class="day-pill d2">DAY 2</span></td>
+        <td class="mono">12:15–12:30</td>
+        <td><strong>Move Campers to Closing Ceremony Venue</strong></td>
+        <td>D6 → A4#G01</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">Kim</span> <span>Move campers from D6 to A4#G01</span></div></td>
+        <td><span class="badge b-ok">OK</span></td>
+        <td style="font-weight:500;color:#334155;">—</td>
+      </tr>
+      <tr class="row-ok">
+        <td style="text-align:center;"><input type="checkbox" data-id="D2-12" /></td>
+        <td><span class="day-pill d2">DAY 2</span></td>
+        <td class="mono">12:30–13:00</td>
+        <td><strong>Closing Ceremony, Prize-Giving &amp; Certificates</strong></td>
+        <td>A4#G01</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">HX</span> <span>Lead Closing Ceremony &amp; Prize-Giving</span></div><div style="margin-bottom:3px;"><span class="pill ">Dr. Fly</span> <span>Attend Closing Ceremony &amp; Prize-Giving (A4#G01)</span></div><div style="margin-bottom:3px;"><span class="pill ">Jiaqi</span> <span>Photographer (Sun 07:30–13:00: Closing &amp; Prize-Giving)</span></div></td>
+        <td><span class="badge b-ok">OK</span></td>
+        <td style="font-weight:500;color:#334155;">Confirmed venue: A4#G01. Confirm who helps HX hand out certificates &amp; prizes.</td>
+      </tr>
+      <tr class="row-ok">
+        <td style="text-align:center;"><input type="checkbox" data-id="D2-13" /></td>
+        <td><span class="day-pill d2">DAY 2</span></td>
+        <td class="mono">13:00–13:15</td>
+        <td><strong>Return to IAEC Hotel, Collect Luggage &amp; Dismissal</strong></td>
+        <td>Block A4 → IAEC Hotel</td>
+        <td><div style="margin-bottom:3px;"><span class="pill ">HX</span> <span>Escort to IAEC for luggage pickup &amp; dismissal</span></div><div style="margin-bottom:3px;"><span class="pill ">Dhev</span> <span>Escort to IAEC for luggage pickup &amp; dismissal</span></div><div style="margin-bottom:3px;"><span class="pill ">Kim</span> <span>Escort to IAEC for luggage pickup &amp; dismissal</span></div></td>
+        <td><span class="badge b-ok">OK</span></td>
+        <td style="font-weight:500;color:#334155;">Ensure every camper collects luggage and is safely picked up / departs.</td>
+      </tr></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <span>NEXT//FRONTIER — JUNIOR SCIENCE CAMP 2026 · XMUM PHYSICS CLUB</span>
+  <span>CAMPUS SECURITY: +60 19-348 9999 · DAY 1 &amp; DAY 2 MASTER OPS</span>
+</footer>
+
+<script>
+const BLOCKS = [{"id": "D1-00", "day": "Day 1", "start": "ALL DAY", "end": "SAT", "title": "Poster Stand Check w/ Dr. Siti (Backup: Whiteboards + Tape)", "venueGroup": "A4#G09 / A4 Labs", "venue": "Campus / A4#G09", "status": "check", "flag": "HX to confirm with Dr. Siti if poster stands arrived. If NOT -> trigger backup: big whiteboards + gluetack/tape.", "roles": [{"person": "HX", "task": "Confirm w/ Dr. Siti on poster stands; prep whiteboard + gluetack/tape backup if needed"}]}, {"id": "D1-01", "day": "Day 1", "start": "07:30", "end": "08:30", "title": "Wake-Up, Breakfast Pickup & Delivery, Dorm Note-Down", "venueGroup": "IAEC Hotel", "venue": "IAEC Hotel", "status": "ok", "flag": "Confirmed: HX picks up & sends breakfast to IAEC. ZiQi + HX note down everyone's dorms.", "roles": [{"person": "HX", "task": "Wake Dhev up + pick up & send food to IAEC + note down dorms (w/ ZiQi)"}, {"person": "ZiQi", "task": "Note down everyone's dorms (w/ HX)"}, {"person": "Dr. Fly", "task": "Prep and pay"}, {"person": "Dhev", "task": "Wake up & get ready"}]}, {"id": "D1-02", "day": "Day 1", "start": "08:30", "end": "09:45", "title": "Registration, Bag Drop & A3#602 Prep (1-Lift Rule)", "venueGroup": "IAEC → A3#602", "venue": "IAEC Lobby → A3 Lift (1 Lift) → A3#602", "status": "check", "flag": "REMINDER BEFORE BAG DROP: Tell every camper to take out a SMALL TOWEL (for afternoon Water Games) before leaving bags at IAEC! Dhev gives Paterek kids (Julian & Mila) Blue lanyards. 1-Lift Rule: post 6F sign ('→ A3#602') & relay-escort batches.", "roles": [{"person": "HX", "task": "Registration at IAEC (w/ ZiQi) — remind campers to take out small towel before bag drop!"}, {"person": "ZiQi", "task": "Registration at IAEC (w/ HX) — remind campers to take out small towel before bag drop!"}, {"person": "Dek Hao", "task": "Hotel Usher (IAEC → A3 Lift, USE ONE LIFT, msg Dhev to guide to 602)"}, {"person": "Kim", "task": "Hotel Usher (IAEC → A3 Lift, USE ONE LIFT, msg Dhev to guide to 602)"}, {"person": "Dhev", "task": "Prep A3#602 + receive Prof. Tomasz + give Paterek kids Blue lanyards + guide 6F lift batches"}, {"person": "Dr. Fly", "task": "Prep A3#602 + host Prof. Tomasz"}, {"person": "Yufei", "task": "Photographer (09:00–12:00: Check-in & Registration)"}]}, {"id": "D1-03", "day": "Day 1", "start": "09:45", "end": "10:30", "title": "Opening Ceremony & Briefing", "venueGroup": "A3#602", "venue": "A3#602 (ZiQi @ IAEC Late Reg)", "status": "ok", "flag": "Confirm all 22 camper bags are locked in IAEC storage before ZiQi leaves hotel.", "roles": [{"person": "Dhev", "task": "Emcee & Briefing"}, {"person": "HX", "task": "Standby"}, {"person": "Kim", "task": "Standby"}, {"person": "Dek Hao", "task": "Usher & seating"}, {"person": "Yufei", "task": "Photographer (09:00–12:00: Opening Speech & Team Splitting)"}, {"person": "ZiQi", "task": "Stay at IAEC hotel for late registration + lock bags"}]}, {"id": "D1-04", "day": "Day 1", "start": "10:30", "end": "12:00", "title": "Ice-Breaking Game", "venueGroup": "A3#602", "venue": "A3#602", "status": "ok", "flag": "Dhev leaves early at 11:50 for lunch—Kim holds mic to wrap at 12:00.", "roles": [{"person": "Kim", "task": "Facilitator (holds mic after 11:50)"}, {"person": "Dhev", "task": "Facilitator (leaves at 11:50 for early lunch)"}, {"person": "Dek Hao", "task": "Facilitator"}, {"person": "Yufei", "task": "Photographer (09:00–12:00: Ice-Breaking)"}]}, {"id": "D1-05", "day": "Day 1", "start": "12:00", "end": "13:00", "title": "Day 1 Lunch (Leave Canteen 12:45 Sharp)", "venueGroup": "D6 Canteen (LY3)", "venue": "D6 Canteen (LY3)", "status": "ok", "flag": "Confirmed venue: D6 (LY3). Leave canteen by 12:45 sharp so campers are seated in A3 Mini Library by 12:55.", "roles": [{"person": "Dhev", "task": "Lunch lead at D6 (LY3) + enforce 12:45 cutoff"}, {"person": "Dek Hao", "task": "Escort campers A3 → D6 (LY3)"}, {"person": "Kim", "task": "Escort to lunch, then head straight to B1 by 13:00"}, {"person": "Momo", "task": "Photographer (12:00–15:00: Lunch coverage)"}]}, {"id": "D1-06", "day": "Day 1", "start": "13:00", "end": "14:00", "title": "Academic Talks (Prof. Paterek & Dr. Eu) + 13:55 Group Photo", "venueGroup": "A3 Mini Library", "venue": "A3 Mini Library", "status": "ok", "flag": "Confirmed venue: A3 Mini Library (13:00 sharp). Dhev + Dek Hao handle camper escort (Kim goes straight to B1). Momo shoots 13:55 Group Photo.", "roles": [{"person": "HX", "task": "At A3 Mini Library by 13:00 to host Dr. Eu, Prof. Paterek & Ray"}, {"person": "Ray", "task": "Emcee + timing (at venue 13:00; Bilingual Host Script v2)"}, {"person": "Dhev", "task": "Bring campers to A3 Mini Library by 12:55"}, {"person": "Dek Hao", "task": "Co-escort to A3 Mini Library (replaces Kim)"}, {"person": "Momo", "task": "Photographer (12:00–15:00: Talks & 13:55 Speaker Group Photo)"}]}, {"id": "D1-07", "day": "Day 1", "start": "13:00", "end": "14:30", "title": "Station & Water Games Setup", "venueGroup": "Block B1 (Sapid)", "venue": "Block B1 (front of Sapid)", "status": "check", "flag": "Kim goes straight to B1 from 13:00 (no longer double-booked w/ A3 escort). Confirm Gamemaster names.", "roles": [{"person": "Kim", "task": "Set up games at Block B1 from 13:00"}, {"person": "Unassigned", "task": "Named Gamemasters"}]}, {"id": "D1-08", "day": "Day 1", "start": "14:30", "end": "16:30", "title": "Station & Water Games", "venueGroup": "Block B1 (Sapid)", "venue": "Block B1 (front of Sapid)", "status": "unassigned", "flag": "PHOTO GAP (15:00–16:30): Momo is only available until 15:00 & Xinyi starts 16:30—ask Xinyi to come early at 15:00 OR assign a backup phone shooter for Water Games! Also name Facis & Gamemasters.", "roles": [{"person": "Kim", "task": "Run games w/ Gamemasters"}, {"person": "Ray", "task": "Standby at B1 in front of Sapid"}, {"person": "HX", "task": "Standby"}, {"person": "Momo", "task": "Photographer (14:30–15:00 ONLY — leaves at 15:00!)"}, {"person": "Unassigned", "task": "Photographer cover 15:00–16:30 + Named Facis + Gamemasters + First Aid"}]}, {"id": "D1-09", "day": "Day 1", "start": "16:30", "end": "17:45", "title": "IAEC Check-In, Shower & Change → Short Campus Walk", "venueGroup": "IAEC Hotel", "venue": "IAEC Hotel → Campus", "status": "unassigned", "flag": "FLAW: Campers are wet from Water Games! Flip order: Check-in/Shower/Asar prayer FIRST (16:30–17:15), Campus Walk SECOND. Assign 2 Facis incl. 1 Female Crew.", "roles": [{"person": "Xinyi", "task": "Photographer (16:30–19:30: Post-games, Campus Walk & Dinner)"}, {"person": "Unassigned", "task": "2 Facilitators (incl. 1 Female Crew for Rooms 1–4)"}]}, {"id": "D1-10", "day": "Day 1", "start": "17:45", "end": "18:45", "title": "Day 1 Dinner & Freshen Up", "venueGroup": "D6 Canteen (LY3)", "venue": "D6 Canteen (LY3)", "status": "check", "flag": "CONFIRMED VENUE: D6 (LY3). HX eats early (17:45–18:20) to leave at 18:25 for A4#G09 setup.", "roles": [{"person": "Dhev", "task": "Dinner & freshen up at D6 (LY3)"}, {"person": "Kim", "task": "Dinner & freshen up at D6 (LY3)"}, {"person": "HX", "task": "Eat early (17:45–18:20), leave 18:25 for A4#G09"}, {"person": "Xinyi", "task": "Photographer (16:30–19:30: Dinner coverage)"}]}, {"id": "D1-11", "day": "Day 1", "start": "18:30", "end": "19:00", "title": "Setup Poster Room A4#G09", "venueGroup": "A4#G09 / A4 Labs", "venue": "A4#G09", "status": "check", "flag": "Bring A4#G09 booking screenshot + all poster materials + verify weekend unlock / Security (+60 19-348 9999).", "roles": [{"person": "ZiQi", "task": "Setup A4#G09 + booking screenshot + poster materials"}, {"person": "HX", "task": "Setup A4#G09 + poster materials"}]}, {"id": "D1-12", "day": "Day 1", "start": "18:45", "end": "19:00", "title": "Camper Escort to Poster Room", "venueGroup": "A4#G09 / A4 Labs", "venue": "D6 (LY3) → A4#G09", "status": "ok", "flag": "", "roles": [{"person": "Dhev", "task": "Escort campers to A4#G09"}, {"person": "Kim", "task": "Escort campers to A4#G09"}]}, {"id": "D1-13", "day": "Day 1", "start": "19:00", "end": "21:00", "title": "Handmade A3 Poster Making + Telescope Setup", "venueGroup": "A4#G09 / A4 Labs", "venue": "A4#G09 (Dhev @ Stargazing Site)", "status": "ok", "flag": "Confirm exact telescope site & whether Dhev needs a helper to carry/guard gear.", "roles": [{"person": "HX", "task": "Handmade A3 poster making"}, {"person": "ZiQi", "task": "Handmade A3 poster making"}, {"person": "Kim", "task": "Handmade A3 poster making"}, {"person": "Dhev", "task": "Setup telescope"}, {"person": "Xinyi", "task": "Photographer (19:30–22:30: Poster Making & Telescope Setup)"}]}, {"id": "D1-14", "day": "Day 1", "start": "21:00", "end": "22:30", "title": "Stargazing Night (or Rain Plan)", "venueGroup": "Stargazing / A4#G09", "venue": "Stargazing Site / Rain Backup: A4#G09", "status": "unassigned", "flag": "Rain plan still '(?)'. Lock A4#G09 backup (Stellarium + astro quiz / poster polish). Wrap by 22:15 for curfew.", "roles": [{"person": "Dhev", "task": "Lead telescope viewing"}, {"person": "Xinyi", "task": "Photographer (19:30–22:30: Stargazing Night)"}, {"person": "Unassigned", "task": "Crowd-control Crew + Confirmed Rain Plan"}]}, {"id": "D1-15", "day": "Day 1", "start": "22:45", "end": "23:00", "title": "Return to IAEC (23:00 LATEST) & Curfew", "venueGroup": "IAEC Hotel", "venue": "Field/A4 → IAEC Hotel", "status": "unassigned", "flag": "Booklet says 22:30 curfew. Assign escort + Female Crew for Rooms 1–4 headcount.", "roles": [{"person": "Unassigned", "task": "Escort + Female Crew for Female Wing curfew headcount"}]}, {"id": "D1-16", "day": "Day 1", "start": "23:00", "end": "08:00", "title": "Overnight Duty / On-Call", "venueGroup": "IAEC Hotel", "venue": "IAEC Hotel", "status": "check", "flag": "FATIGUE RISK: Kim works until 03:00; Dhev 03:00–08:00 (~3.5h sleep before Day 2 07:30 wake-up!). Add Female Emergency Contact.", "roles": [{"person": "Kim", "task": "Overnight duty until 03:00"}, {"person": "Dhev", "task": "Overnight duty 03:00 – 08:00"}, {"person": "Unassigned", "task": "Female Emergency Contact on standby"}]}, {"id": "D1-17", "day": "Day 1", "start": "23:00", "end": "23:30", "title": "Post-Day 1 Prep: Closing Ceremony Presentation & Day 2 Flow", "venueGroup": "IAEC Hotel", "venue": "IAEC / Personal Prep", "status": "check", "flag": "HX: Finalize Closing Ceremony slides/presentation (prizes, thank-yous, feedback QR) & double-check Day 2 lab/judging/closing flow before sleep.", "roles": [{"person": "HX", "task": "Prepare Closing Ceremony presentation + review Day 2 flow & room confirmations"}]}, {"id": "D2-01", "day": "Day 2", "start": "07:30", "end": "08:45", "title": "Wake-Up Knock & Breakfast at IAEC", "venueGroup": "IAEC Hotel", "venue": "IAEC Hotel", "status": "check", "flag": "NOTE: Add a female crew member to knock on Female Wing (Rooms 1–4). Jiaqi starts full-day photography at 07:30.", "roles": [{"person": "HX", "task": "Wake-Up Knock + give Breakfast at IAEC"}, {"person": "Dhev", "task": "Wake-Up Knock + give Breakfast at IAEC"}, {"person": "Jiaqi", "task": "Photographer (Sun 07:30–13:00: Breakfast)"}]}, {"id": "D2-02", "day": "Day 2", "start": "08:00", "end": "08:45", "title": "Lab Unlock & Final Check (Lab 3 & Lab 4)", "venueGroup": "A4#G09 / A4 Labs", "venue": "Block A4 2nd Floor (Lab 3 & Lab 4)", "status": "ok", "flag": "Confirm Lab 3 & Lab 4 apparatus ready before campers arrive at 08:45.", "roles": [{"person": "Dek Hao", "task": "Lab unlock & final check"}, {"person": "Wang Jian", "task": "Lab unlock & final check"}, {"person": "Dickson", "task": "Lab unlock & final check"}, {"person": "Hui Ru", "task": "Lab unlock & final check (YDSE / Hall Effect)"}, {"person": "Momo", "task": "Lab unlock & final check (YDSE / Hall Effect)"}]}, {"id": "D2-03", "day": "Day 2", "start": "08:15", "end": "08:30", "title": "IAEC Check-Out & Luggage Storage at Hotel", "venueGroup": "IAEC Hotel", "venue": "IAEC Hotel Lobby", "status": "check", "flag": "Collect all room keycards & confirm luggage stored securely at IAEC until 13:00.", "roles": [{"person": "HX", "task": "Manage check-out & luggage drop at IAEC"}, {"person": "Dhev", "task": "Manage check-out & luggage drop at IAEC"}]}, {"id": "D2-04", "day": "Day 2", "start": "08:30", "end": "08:45", "title": "Walk Campers to A4 2F & Split by Color (12 / 10)", "venueGroup": "A4#G09 / A4 Labs", "venue": "IAEC → Block A4 2nd Floor", "status": "ok", "flag": "Pure-Color Split (12/10): Lab 3 = Red(6)+Blue(4) [10]; Lab 4 = Green(6)+Orange(6) [12]. See 'Lab Distribution' tab!", "roles": [{"person": "HX", "task": "Walk campers to A4 2F & split into Lab 3 (Red+Blue) & Lab 4 (Green+Orange)"}, {"person": "Dhev", "task": "Walk campers to A4 2F & split into Lab 3 & Lab 4"}]}, {"id": "D2-05", "day": "Day 2", "start": "08:45", "end": "10:15", "title": "Physics Lab Showcase (09:30 Lab 3 ↔ Lab 4 SWITCH)", "venueGroup": "A4#G09 / A4 Labs", "venue": "Block A4 2F — Lab 3 & Lab 4", "status": "ok", "flag": "Hui Ru & Momo run YDSE/Hall Effect (20-min sub-switch). 09:30 Lab 3 ↔ Lab 4 swap. Jiaqi covers photography.", "roles": [{"person": "Hui Ru", "task": "Lab 4 YDSE / Hall Effect (2 groups, switch after 20 min)"}, {"person": "Momo", "task": "Lab 4 YDSE / Hall Effect (2 groups, switch after 20 min)"}, {"person": "Dek Hao", "task": "Lab 3 demonstration / supervision"}, {"person": "Wang Jian", "task": "Lab 3 demonstration / supervision"}, {"person": "Dickson", "task": "Lab 3 demonstration / supervision"}, {"person": "Jiaqi", "task": "Photographer (Sun 07:30–13:00: Physics Labs)"}]}, {"id": "D2-06", "day": "Day 2", "start": "08:45", "end": "10:00", "title": "Setup Poster Presentation & Judging Area", "venueGroup": "A4#G09 / A4 Labs", "venue": "Block A4 (Poster Area)", "status": "check", "flag": "Use poster stands (if Dr. Siti confirmed) OR whiteboard + gluetack/tape backup. Set up all 8 team posters.", "roles": [{"person": "HX", "task": "Setup poster presentation & judging area"}, {"person": "Kim", "task": "Setup poster presentation & judging area"}, {"person": "Dhev", "task": "Setup poster presentation & judging area"}]}, {"id": "D2-07", "day": "Day 2", "start": "10:00", "end": "10:15", "title": "Judges Arrive & Distribute Scoring Tables", "venueGroup": "A4#G09 / A4 Labs", "venue": "Block A4 (Poster Area)", "status": "check", "flag": "Confirm all judges' 10:00 arrival on Teams tonight + print scoring rubrics/tables.", "roles": [{"person": "HX", "task": "Receive judges + distribute scoring tables"}, {"person": "Dhev", "task": "Receive judges + distribute scoring tables"}]}, {"id": "D2-08", "day": "Day 2", "start": "10:15", "end": "11:30", "title": "Poster Presentations & Gallery Walk Judging", "venueGroup": "A4#G09 / A4 Labs", "venue": "Block A4 (Poster Area)", "status": "ok", "flag": "Collect scoring sheets promptly at 11:30 to tally 1st & 2nd prizes before Closing Ceremony!", "roles": [{"person": "HX", "task": "Coordinate judging & collect score sheets"}, {"person": "Dhev", "task": "Floor coordination"}, {"person": "Kim", "task": "Floor coordination / tally scores"}, {"person": "Jiaqi", "task": "Photographer (Sun 07:30–13:00: Poster Presentations & Judging)"}]}, {"id": "D2-09", "day": "Day 2", "start": "11:30", "end": "11:45", "title": "Group Photo & Walk Students to D6 Lunch", "venueGroup": "D6 Canteen (LY3)", "venue": "A4 → D6 Canteen", "status": "ok", "flag": "", "roles": [{"person": "HX", "task": "Coordinate group photo + bring students to D6 lunch"}, {"person": "Dhev", "task": "Coordinate group photo + bring students to D6 lunch"}, {"person": "Jiaqi", "task": "Photographer (Group Photo)"}]}, {"id": "D2-10", "day": "Day 2", "start": "11:45", "end": "12:15", "title": "Day 2 Lunch (HX Leaves at 12:00 for Closing Room)", "venueGroup": "D6 Canteen (LY3)", "venue": "D6 Canteen → A4#G01", "status": "ok", "flag": "Confirmed Closing Ceremony venue: A4#G01.", "roles": [{"person": "Dhev", "task": "Supervise camper lunch at D6"}, {"person": "HX", "task": "At 12:00 go to A4#G01 to prep Closing Ceremony, prizes & certs"}, {"person": "Jiaqi", "task": "Photographer (Sun 07:30–13:00: Lunch)"}]}, {"id": "D2-11", "day": "Day 2", "start": "12:15", "end": "12:30", "title": "Move Campers to Closing Ceremony Venue", "venueGroup": "A4#G09 / A4 Labs", "venue": "D6 → A4#G01", "status": "ok", "flag": "", "roles": [{"person": "Kim", "task": "Move campers from D6 to A4#G01"}]}, {"id": "D2-12", "day": "Day 2", "start": "12:30", "end": "13:00", "title": "Closing Ceremony, Prize-Giving & Certificates", "venueGroup": "A4#G09 / A4 Labs", "venue": "A4#G01", "status": "ok", "flag": "Confirmed venue: A4#G01. Confirm who helps HX hand out certificates & prizes.", "roles": [{"person": "HX", "task": "Lead Closing Ceremony & Prize-Giving"}, {"person": "Dr. Fly", "task": "Attend Closing Ceremony & Prize-Giving (A4#G01)"}, {"person": "Jiaqi", "task": "Photographer (Sun 07:30–13:00: Closing & Prize-Giving)"}]}, {"id": "D2-13", "day": "Day 2", "start": "13:00", "end": "13:15", "title": "Return to IAEC Hotel, Collect Luggage & Dismissal", "venueGroup": "IAEC Hotel", "venue": "Block A4 → IAEC Hotel", "status": "ok", "flag": "Ensure every camper collects luggage and is safely picked up / departs.", "roles": [{"person": "HX", "task": "Escort to IAEC for luggage pickup & dismissal"}, {"person": "Dhev", "task": "Escort to IAEC for luggage pickup & dismissal"}, {"person": "Kim", "task": "Escort to IAEC for luggage pickup & dismissal"}]}];
+
+const DAYS = ["All", "Day 1", "Day 2"];
+const PEOPLE = ["All", "HX", "Dhev", "Kim", "ZiQi", "Dek Hao", "Ray", "Dr. Fly", "Momo", "Yufei", "Xinyi", "Jiaqi", "Hui Ru", "Wang Jian", "Dickson", "Unassigned"];
+const VENUES = ["All", "IAEC Hotel", "IAEC → A3#602", "A3#602", "D6 Canteen (LY3)", "A3 Mini Library", "Block B1 (Sapid)", "A4#G09 / A4 Labs", "Stargazing / A4#G09"];
+const STATUSES = [
+  { id: "all", label: "All" },
+  { id: "conflict", label: "Conflicts", cls: "danger" },
+  { id: "unassigned", label: "Unassigned", cls: "warn" },
+  { id: "check", label: "Check" },
+  { id: "ok", label: "OK" }
+];
+const BADGE_LABEL = { conflict: "Conflict", unassigned: "Unassigned", check: "Check", ok: "OK" };
+
+let activeView = "excel";
+let activeDay = "All";
+let activePerson = "All";
+let activeVenue = "All";
+let activeStatus = "all";
+let query = "";
+
+let doneMap = {};
+try {
+  doneMap = JSON.parse(window.localStorage.getItem("nf2026_master_done_v2") || "{}");
+} catch (e) {
+  doneMap = {};
+}
+
+function saveDone(id, val) {
+  doneMap[id] = val;
+  try {
+    window.localStorage.setItem("nf2026_master_done_v2", JSON.stringify(doneMap));
+  } catch (e) {}
+}
+
+function getFilteredBlocks() {
+  const q = query.trim().toLowerCase();
+  return BLOCKS.filter(b => {
+    if (activeDay !== "All" && b.day !== activeDay) return false;
+    if (activePerson !== "All" && !b.roles.some(r => r.person === activePerson)) return false;
+    if (activeVenue !== "All" && b.venueGroup !== activeVenue) return false;
+    if (activeStatus !== "all" && b.status !== activeStatus) return false;
+    if (q) {
+      const hay = `${b.id} ${b.day} ${b.start} ${b.end} ${b.title} ${b.venue} ${b.venueGroup} ${b.flag} ${b.roles.map(r => r.person + " " + r.task).join(" ")}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderControls() {
+  const fb = document.getElementById("filterBar");
+  if (activeView === "labs") {
+    fb.classList.add("hidden");
+    return;
+  }
+  fb.classList.remove("hidden");
+
+  const dc = document.getElementById("dayChips");
+  dc.innerHTML = DAYS.map(d =>
+    `<button class="chip ${activeDay === d ? "day-active" : ""}" data-day="${d}">${d === "All" ? "Both Days" : d}</button>`
+  ).join("");
+  dc.querySelectorAll("button").forEach(btn => btn.onclick = () => { activeDay = btn.dataset.day; renderAll(); });
+
+  const lbl = document.getElementById("primaryFilterLabel");
+  const pc = document.getElementById("primaryChips");
+  if (activeView === "venue") {
+    lbl.textContent = "Venue";
+    pc.innerHTML = VENUES.map(v =>
+      `<button class="chip ${activeVenue === v ? "active" : ""}" data-venue="${v}">${v}</button>`
+    ).join("");
+    pc.querySelectorAll("button").forEach(btn => btn.onclick = () => { activeVenue = btn.dataset.venue; renderAll(); });
+  } else {
+    lbl.textContent = "Person";
+    pc.innerHTML = PEOPLE.map(p => {
+      const cls = p === "Unassigned" ? "warn" : "";
+      return `<button class="chip ${cls} ${activePerson === p ? "active" : ""}" data-person="${p}">${p}</button>`;
+    }).join("");
+    pc.querySelectorAll("button").forEach(btn => btn.onclick = () => { activePerson = btn.dataset.person; renderAll(); });
+  }
+
+  const sc = document.getElementById("statusChips");
+  sc.innerHTML = STATUSES.map(s =>
+    `<button class="chip ${s.cls || ""} ${activeStatus === s.id ? "active" : ""}" data-status="${s.id}">${s.label}</button>`
+  ).join("");
+  sc.querySelectorAll("button").forEach(btn => btn.onclick = () => { activeStatus = btn.dataset.status; renderAll(); });
+}
+
+function renderExcelView(blocks) {
+  const dayOpts = DAYS.map(d => `<option value="${d}" ${activeDay === d ? "selected" : ""}>${d}</option>`).join("");
+  const personOpts = PEOPLE.map(p => `<option value="${p}" ${activePerson === p ? "selected" : ""}>${p}</option>`).join("");
+  const venueOpts = VENUES.map(v => `<option value="${v}" ${activeVenue === v ? "selected" : ""}>${v}</option>`).join("");
+  const statusOpts = STATUSES.map(s => `<option value="${s.id}" ${activeStatus === s.id ? "selected" : ""}>${s.label}</option>`).join("");
+
+  const rows = blocks.map(b => {
+    const isDone = !!doneMap[b.id];
+    const dayPill = b.day === "Day 1" ? '<span class="day-pill d1">DAY 1</span>' : '<span class="day-pill d2">DAY 2</span>';
+    const crewHtml = b.roles.map(r => {
+      const cls = r.person === "Unassigned" ? "miss" : (activePerson !== "All" && r.person === activePerson ? "hl" : "");
+      return `<div style="margin-bottom:3px;"><span class="pill ${cls}">${r.person}</span> <span>${r.task}</span></div>`;
+    }).join("");
+    return `
+      <tr class="row-${b.status} ${isDone ? "done-row" : ""}">
+        <td style="text-align:center;"><input type="checkbox" data-id="${b.id}" ${isDone ? "checked" : ""} /></td>
+        <td>${dayPill}</td>
+        <td class="mono">${b.start}–${b.end}</td>
+        <td><strong>${b.title}</strong></td>
+        <td>${b.venue}</td>
+        <td>${crewHtml}</td>
+        <td><span class="badge b-${b.status}">${BADGE_LABEL[b.status]}</span></td>
+        <td style="font-weight:${b.status === "conflict" ? 700 : 500};color:${b.status === "conflict" ? "#991b1b" : b.status === "unassigned" ? "#92400e" : "#334155"};">${b.flag || "—"}</td>
+      </tr>
+    `;
+  }).join("");
+
+  return `
+    <div class="camp-window">
+      <div class="camp-window__bar">
+        <div class="camp-window__dots"><span class="camp-window__dot dot-r"></span><span class="camp-window__dot dot-y"></span><span class="camp-window__dot dot-g"></span></div>
+        <div class="camp-window__address">next//frontier/master-ops/day1-day2.xlsx</div>
+      </div>
+      <div class="sheet-scroll">
+        <table class="excel">
+          <thead>
+            <tr>
+              <th style="width:44px;text-align:center;">Done</th>
+              <th style="width:74px;">Day<select class="col-filter" id="colDay">${dayOpts}</select></th>
+              <th style="width:108px;">Time</th>
+              <th style="width:210px;">Activity</th>
+              <th style="width:170px;">Venue<select class="col-filter" id="colVenue">${venueOpts}</select></th>
+              <th style="width:320px;">Assigned Crew &amp; Tasks<select class="col-filter" id="colPerson">${personOpts}</select></th>
+              <th style="width:112px;">Status<select class="col-filter" id="colStatus">${statusOpts}</select></th>
+              <th>Flags / Action Needed</th>
+            </tr>
+          </thead>
+          <tbody>${rows || `<tr><td colspan="8" class="empty">No matching rows.</td></tr>`}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderMatrixView(blocks) {
+  const cols = PEOPLE.filter(p => p !== "All");
+  const head = `<tr><th>Day · Time · Activity</th>${cols.map(c => `<th>${c}</th>`).join("")}</tr>`;
+  const body = blocks.map(b => {
+    const dayPill = b.day === "Day 1" ? '<span class="day-pill d1">D1</span>' : '<span class="day-pill d2">D2</span>';
+    const cells = cols.map(p => {
+      const match = b.roles.filter(r => r.person === p);
+      if (!match.length) return `<td class="cell-empty">·</td>`;
+      const txt = match.map(m => m.task).join("; ");
+      const cls = p === "Unassigned" ? "cell-unassigned" : (b.status === "conflict" ? "cell-conflict" : "cell-active");
+      return `<td class="${cls}">${txt}</td>`;
+    }).join("");
+    return `
+      <tr>
+        <td>
+          <div>${dayPill} <span class="mono">${b.start}–${b.end}</span></div>
+          <div style="font-weight:800;margin-top:2px;">${b.title}</div>
+          <div style="font-size:0.72rem;color:#475569;">${b.venue}</div>
+        </td>
+        ${cells}
+      </tr>
+    `;
+  }).join("");
+
+  return `
+    <div class="camp-window">
+      <div class="camp-window__bar">
+        <div class="camp-window__dots"><span class="camp-window__dot dot-r"></span><span class="camp-window__dot dot-y"></span><span class="camp-window__dot dot-g"></span></div>
+        <div class="camp-window__address">next//frontier/master-ops/crew-matrix</div>
+      </div>
+      <div class="sheet-scroll">
+        <table class="matrix">
+          <thead>${head}</thead>
+          <tbody>${body || `<tr><td colspan="${cols.length + 1}" class="empty">No matching blocks.</td></tr>`}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderCardHtml(b) {
+  const isDone = !!doneMap[b.id];
+  const dayPill = b.day === "Day 1" ? '<span class="day-pill d1">DAY 1</span>' : '<span class="day-pill d2">DAY 2</span>';
+  const rolesHtml = b.roles.map(r => {
+    const hl = activePerson !== "All" && r.person === activePerson ? "highlight" : "";
+    const miss = r.person === "Unassigned" ? "missing" : "";
+    return `<div class="role-row ${hl}"><span class="person-tag ${miss}">${r.person}</span><span>${r.task}</span></div>`;
+  }).join("");
+  const flagHtml = b.flag ? `<div class="flag ${b.status}">${b.flag}</div>` : "";
+  return `
+    <div class="card ${b.status} ${isDone ? "done" : ""}">
+      <div class="card-top">
+        <div>
+          ${dayPill}
+          <span class="mono" style="margin-left:4px;">${b.start} – ${b.end}</span>
+          <span class="venue-inline"> · ${b.venue}</span>
+        </div>
+        <span class="badge b-${b.status}">${BADGE_LABEL[b.status]}</span>
+      </div>
+      <div class="title">
+        <input type="checkbox" data-id="${b.id}" ${isDone ? "checked" : ""} />
+        <span>${b.title}</span>
+      </div>
+      <div class="roles">${rolesHtml}</div>
+      ${flagHtml}
+    </div>
+  `;
+}
+
+function renderPersonalView(blocks) {
+  const conflicts = blocks.filter(b => b.status === "conflict").length;
+  const gaps = blocks.filter(b => b.status === "unassigned").length;
+  const doneCount = blocks.filter(b => doneMap[b.id]).length;
+  const who = activePerson === "All" ? "ALL CREW" : activePerson;
+
+  const summary = `
+    <div class="summary-strip">
+      <div class="stat-card stat-card--lilac"><div class="stat-num">${who}</div><div class="stat-lbl">Viewing Schedule For</div></div>
+      <div class="stat-card"><div class="stat-num">${blocks.length}</div><div class="stat-lbl">Assigned Blocks</div></div>
+      <div class="stat-card stat-card--cream"><div class="stat-num" style="color:${conflicts ? "var(--camp-red)" : "#065f46"}">${conflicts}</div><div class="stat-lbl">Conflicts</div></div>
+      <div class="stat-card stat-card--cream"><div class="stat-num" style="color:${gaps ? "#b45309" : "#065f46"}">${gaps}</div><div class="stat-lbl">Unassigned Gaps</div></div>
+      <div class="stat-card stat-card--mint"><div class="stat-num" style="color:#065f46">${doneCount}/${blocks.length}</div><div class="stat-lbl">Completed</div></div>
+    </div>
+  `;
+  const cards = blocks.length
+    ? `<div class="timeline">${blocks.map(renderCardHtml).join("")}</div>`
+    : `<div class="empty">No tasks match this filter.</div>`;
+  return summary + cards;
+}
+
+function renderVenueView(blocks) {
+  if (!blocks.length) return `<div class="empty">No blocks match this venue filter.</div>`;
+  const groups = {};
+  blocks.forEach(b => {
+    if (!groups[b.venueGroup]) groups[b.venueGroup] = [];
+    groups[b.venueGroup].push(b);
+  });
+  return Object.entries(groups).map(([venueName, items]) => {
+    const issues = items.filter(i => i.status === "conflict" || i.status === "unassigned").length;
+    return `
+      <section class="camp-window">
+        <div class="camp-window__bar camp-window__bar--blue">
+          <div class="camp-window__dots"><span class="camp-window__dot dot-r"></span><span class="camp-window__dot dot-y"></span><span class="camp-window__dot dot-g"></span></div>
+          <div class="camp-window__address">${venueName} · ${items.length} block${items.length > 1 ? "s" : ""}</div>
+          <span class="badge ${issues ? "b-unassigned" : "b-ok"}" style="margin-left:auto;">${issues ? `${issues} flag${issues > 1 ? "s" : ""}` : "Clear"}</span>
+        </div>
+        <div class="venue-body"><div class="timeline">${items.map(renderCardHtml).join("")}</div></div>
+      </section>
+    `;
+  }).join("");
+}
+
+function renderLabDistributionView() {
+  return `
+    <div class="summary-strip">
+      <div class="stat-card stat-card--lilac"><div class="stat-num">22 PAX</div><div class="stat-lbl">Day 2 Campers (Paterek Kids Removed)</div></div>
+      <div class="stat-card"><div class="stat-num">08:45–10:15</div><div class="stat-lbl">Sun 6 Dec · Block A4 2F</div></div>
+      <div class="stat-card stat-card--cream"><div class="stat-num">09:30</div><div class="stat-lbl">Lab 3 ↔ Lab 4 Switch</div></div>
+      <div class="stat-card stat-card--mint"><div class="stat-num">100% PURE</div><div class="stat-lbl">Same-Color Splits</div></div>
+    </div>
+
+    <div class="color-grid">
+      <div class="color-card">
+        <div class="color-head ch-green"><span>GREEN LANYARD</span><span>6 PAX</span></div>
+        <div class="color-body">
+          <div class="team-sub">Team WMSKLI (3F · Rm F1)</div>
+          <ul class="camper-list"><li>Wang Mengxuan</li><li>Claudia Tan Jiah Enn</li><li>Lau Yuen Jean</li></ul>
+          <div class="team-sub">Team JEJ (3M · Rm M1)</div>
+          <ul class="camper-list"><li>Josiah Liu Xu En</li><li>Ephraim Siaw Pin Rui</li><li>Jeremy Mok Bing Hua</li></ul>
+        </div>
+      </div>
+
+      <div class="color-card">
+        <div class="color-head ch-orange"><span>ORANGE LANYARD</span><span>6 PAX</span></div>
+        <div class="color-body">
+          <div class="team-sub">Team Clandestine (3F · Rm F2)</div>
+          <ul class="camper-list"><li>Hilwaa Iman Binte Muhammad Ikram</li><li>Nur Sarra Alya Binte Muhamad Helmy</li><li>Raiqah Malisa Binte Mustaffa</li></ul>
+          <div class="team-sub">Team WeNeedSleep (3M · Rm M2)</div>
+          <ul class="camper-list"><li>Chan Jun Thong</li><li>Alvin Chew Wen Jie</li><li>Isaac Tang Jing Yan</li></ul>
+        </div>
+      </div>
+
+      <div class="color-card">
+        <div class="color-head ch-red"><span>RED LANYARD</span><span>6 PAX</span></div>
+        <div class="color-body">
+          <div class="team-sub">Team CMT (3M · Rm M3)</div>
+          <ul class="camper-list"><li>Chon Wai Hong</li><li>Eason Sim Yie Xuan</li><li>Huan Er Chen</li></ul>
+          <div class="team-sub">Team Alkenkhuli (3M · Rm M4)</div>
+          <ul class="camper-list"><li>Chee Jing Heng</li><li>Goh Xue Tao</li><li>Thong Cheng Yan</li></ul>
+        </div>
+      </div>
+
+      <div class="color-card">
+        <div class="color-head ch-blue"><span>BLUE LANYARD</span><span>4 PAX (DAY 2)</span></div>
+        <div class="color-body">
+          <div class="team-sub">Team New Bee (2F · Rm F3)</div>
+          <ul class="camper-list"><li>Chong E Er</li><li>Lee Xin Yi</li></ul>
+          <div class="team-sub">Team Gleb &amp; Matvei (2M · Rm M5)</div>
+          <ul class="camper-list"><li>Gleb Shchemenok</li><li>Tsypushtanov Matvei</li></ul>
+          <div class="removed-note">Removed for Day 2: Julian Paterek &amp; Mila Paterek (Sat-only)</div>
+        </div>
+      </div>
+    </div>
+
+    <section class="camp-window">
+      <div class="camp-window__bar camp-window__bar--blue">
+        <div class="camp-window__dots"><span class="camp-window__dot dot-r"></span><span class="camp-window__dot dot-y"></span><span class="camp-window__dot dot-g"></span></div>
+        <div class="camp-window__address">ROUND 1 // 08:45 – 09:30 · 100% PURE SAME-COLOR IN EVERY GROUP</div>
+      </div>
+      <div class="round-grid">
+        <div class="lab-box">
+          <h3>LAB 3 — 3 GROUPS (10 PAX)</h3>
+          <div class="lab-meta">Cohort B: Red (6) + Blue (4) · Crew: Dek Hao, Wang Jian, Dickson · Photo: Jiaqi</div>
+          <div class="grp-row g-red">
+            <div class="grp-title"><span>Group 1 · RED (Team CMT)</span><span>3 pax</span></div>
+            <div class="grp-names">Chon Wai Hong · Eason Sim Yie Xuan · Huan Er Chen</div>
+          </div>
+          <div class="grp-row g-red">
+            <div class="grp-title"><span>Group 2 · RED (Team Alkenkhuli)</span><span>3 pax</span></div>
+            <div class="grp-names">Chee Jing Heng · Goh Xue Tao · Thong Cheng Yan</div>
+          </div>
+          <div class="grp-row g-blue">
+            <div class="grp-title"><span>Group 3 · BLUE (New Bee + Gleb &amp; Matvei)</span><span>4 pax</span></div>
+            <div class="grp-names">Chong E Er · Lee Xin Yi · Gleb Shchemenok · Tsypushtanov Matvei</div>
+          </div>
+        </div>
+
+        <div class="lab-box">
+          <h3>LAB 4 — 2 GROUPS (12 PAX)</h3>
+          <div class="lab-meta">Cohort A: Green (6) + Orange (6) · Crew: Hui Ru &amp; Momo (YDSE / Hall Effect · Switch @ 20 min)</div>
+          <div class="grp-row g-green">
+            <div class="grp-title"><span>Group 1 · GREEN (WMSKLI + JEJ)</span><span>6 pax</span></div>
+            <div class="grp-names">Wang Mengxuan · Claudia Tan · Lau Yuen Jean · Josiah Liu · Ephraim Siaw · Jeremy Mok</div>
+          </div>
+          <div class="grp-row g-orange">
+            <div class="grp-title"><span>Group 2 · ORANGE (Clandestine + WeNeedSleep)</span><span>6 pax</span></div>
+            <div class="grp-names">Hilwaa Iman · Nur Sarra Alya · Raiqah Malisa · Chan Jun Thong · Alvin Chew · Isaac Tang</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="switch-banner">⇄ 09:30 — LAB 3 ↔ LAB 4 ROTATION SWITCH ⇄</div>
+
+    <section class="camp-window">
+      <div class="camp-window__bar camp-window__bar--orange">
+        <div class="camp-window__dots"><span class="camp-window__dot dot-r"></span><span class="camp-window__dot dot-y"></span><span class="camp-window__dot dot-g"></span></div>
+        <div class="camp-window__address">ROUND 2 // 09:30 – 10:15 · AFTER LAB SWAP</div>
+      </div>
+      <div class="round-grid">
+        <div class="lab-box">
+          <h3>LAB 4 — 2 GROUPS (10 PAX)</h3>
+          <div class="lab-meta">Cohort B: Red (6) + Blue (4) · Crew: Hui Ru &amp; Momo (YDSE / Hall Effect · Switch @ 20 min)</div>
+          <div class="grp-row g-red">
+            <div class="grp-title"><span>Group 1 · RED (CMT + Alkenkhuli)</span><span>6 pax</span></div>
+            <div class="grp-names">Chon Wai Hong · Eason Sim · Huan Er Chen · Chee Jing Heng · Goh Xue Tao · Thong Cheng Yan</div>
+          </div>
+          <div class="grp-row g-blue">
+            <div class="grp-title"><span>Group 2 · BLUE (New Bee + Gleb &amp; Matvei)</span><span>4 pax</span></div>
+            <div class="grp-names">Chong E Er · Lee Xin Yi · Gleb Shchemenok · Tsypushtanov Matvei</div>
+          </div>
+        </div>
+
+        <div class="lab-box">
+          <h3>LAB 3 — 3 GROUPS (12 PAX)</h3>
+          <div class="lab-meta">Cohort A: Green (6) + Orange (6) · Crew: Dek Hao, Wang Jian, Dickson</div>
+          <div class="grp-row g-green">
+            <div class="grp-title"><span>Group 1 · GREEN (Team WMSKLI)</span><span>3 pax</span></div>
+            <div class="grp-names">Wang Mengxuan · Claudia Tan Jiah Enn · Lau Yuen Jean</div>
+          </div>
+          <div class="grp-row g-green">
+            <div class="grp-title"><span>Group 2 · GREEN (Team JEJ)</span><span>3 pax</span></div>
+            <div class="grp-names">Josiah Liu Xu En · Ephraim Siaw Pin Rui · Jeremy Mok Bing Hua</div>
+          </div>
+          <div class="grp-row g-orange">
+            <div class="grp-title"><span>Group 3 · ORANGE (Clandestine + WeNeedSleep)</span><span>6 pax</span></div>
+            <div class="grp-names">Hilwaa Iman · Nur Sarra Alya · Raiqah Malisa · Chan Jun Thong · Alvin Chew · Isaac Tang</div>
+          </div>
+          <div class="opt-note">
+            <strong>Backup Option B (if Lab 3 bench strictly caps at 4 pax):</strong>
+            4 Green (WMSKLI + 1 JEJ) · 4 Orange (Clandestine + 1 WeNeedSleep) · 4 Mixed (2 JEJ + 2 WeNeedSleep).
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function bindAppEvents() {
+  document.querySelectorAll('#app input[type="checkbox"]').forEach(cb => {
+    cb.onchange = () => { saveDone(cb.dataset.id, cb.checked); renderAll(); };
+  });
+  const cd = document.getElementById("colDay");
+  if (cd) cd.onchange = () => { activeDay = cd.value; renderAll(); };
+  const cv = document.getElementById("colVenue");
+  if (cv) cv.onchange = () => { activeVenue = cv.value; renderAll(); };
+  const cp = document.getElementById("colPerson");
+  if (cp) cp.onchange = () => { activePerson = cp.value; renderAll(); };
+  const cs = document.getElementById("colStatus");
+  if (cs) cs.onchange = () => { activeStatus = cs.value; renderAll(); };
+}
+
+function renderAll() {
+  renderControls();
+  const app = document.getElementById("app");
+  if (activeView === "labs") {
+    app.innerHTML = renderLabDistributionView();
+    return;
+  }
+  const blocks = getFilteredBlocks();
+  document.getElementById("stats").textContent = `${blocks.length}/${BLOCKS.length} BLOCKS`;
+  if (activeView === "excel") app.innerHTML = renderExcelView(blocks);
+  else if (activeView === "matrix") app.innerHTML = renderMatrixView(blocks);
+  else if (activeView === "personal") app.innerHTML = renderPersonalView(blocks);
+  else app.innerHTML = renderVenueView(blocks);
+  bindAppEvents();
+}
+
+document.querySelectorAll("#viewTabs .tab").forEach(t => {
+  t.onclick = () => {
+    activeView = t.dataset.view;
+    document.querySelectorAll("#viewTabs .tab").forEach(x => x.classList.toggle("active", x === t));
+    renderAll();
+  };
+});
+
+document.getElementById("searchBox").addEventListener("input", e => { query = e.target.value; renderAll(); });
+document.getElementById("printBtn").onclick = () => window.print();
+
+document.getElementById("downloadHtmlBtn").onclick = () => {
+  const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  const blob = new Blob([html], { type: "text/html;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "NEXT_FRONTIER_2026_Master_RunSheet.html";
+  a.click();
+  URL.revokeObjectURL(url);
+};
+
+document.getElementById("exportCsvBtn").onclick = () => {
+  const blocks = getFilteredBlocks();
+  const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const lines = [["ID", "Day", "Start", "End", "Activity", "Venue", "Crew & Tasks", "Status", "Flags", "Done"].map(esc).join(",")];
+  blocks.forEach(b => {
+    const crew = b.roles.map(r => `${r.person}: ${r.task}`).join(" | ");
+    lines.push([b.id, b.day, b.start, b.end, b.title, b.venue, crew, BADGE_LABEL[b.status], b.flag, doneMap[b.id] ? "Yes" : "No"].map(esc).join(","));
+  });
+  const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `NEXT_FRONTIER_2026_${activeView}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+};
+
+renderAll();
+</script>
+</body>
+</html>
