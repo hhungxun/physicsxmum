@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>5th XMU Photonics Symposium 2026 — Master Operations Run-Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+<style>
+  /* ------------------------------------------------------------------
+     Booklet Aesthetic System — 5th XMU Symposium on Light–Matter Interactions
+     Type: Source Serif 4 (editorial headings & prose) + IBM Plex Sans (data, times, labels)
+     Palette: XMU Deep Navy (#122e66), Ink (#1b2230), Slate (#536074), Hairline rules (#b9c2cf / #e1e5ec), Tint (#f4f6fa)
+     ------------------------------------------------------------------ */
+  :root {
+    --navy: #122e66;
+    --navy-deep: #0b1e44;
+    --navy-soft: #eef3fc;
+    --ink: #1b2230;
+    --slate: #536074;
+    --mute: #626f81;
+    --hair: #b9c2cf;
+    --hair-2: #e1e5ec;
+    --tint: #f4f6fa;
+    --canvas: #f7f8fb;
+    --paper: #ffffff;
+
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+
+    --conflict-fg: #991b1b;
+    --conflict-bg: #fef2f2;
+    --conflict-bd: #dc2626;
+
+    --gap-fg: #92400e;
+    --gap-bg: #fffbeb;
+    --gap-bd: #d97706;
+
+    --clarify-fg: #122e66;
+    --clarify-bg: #eef3fc;
+    --clarify-bd: #2563eb;
+
+    --ok-fg: #166534;
+    --ok-bg: #f0fdf4;
+    --ok-bd: #16a34a;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.48;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  /* ---------- Editorial Header ---------- */
+  .hero {
+    background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 65%, #1c4088 100%);
+    color: #fff;
+    border-bottom: 3px solid var(--navy-deep);
+  }
+  .hero-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 22px 24px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .hero-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .kicker-tag {
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 3px;
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.08);
+    color: #e6eefc;
+    font-variant-numeric: lining-nums;
+  }
+  .kicker-tag--alert {
+    background: rgba(254, 242, 242, 0.16);
+    border-color: rgba(252, 165, 165, 0.55);
+    color: #fecaca;
+  }
+  .brand-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(1.55rem, 2.7vw, 2.15rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+  .brand-title i {
+    font-weight: 400;
+    color: #c8d8f7;
+  }
+  .hero-sub {
+    margin-top: 7px;
+    font-family: var(--serif);
+    font-size: 0.94rem;
+    color: #d6e2f8;
+    max-width: 680px;
+    line-height: 1.4;
+  }
+
+  /* ---------- Navigation Tabs ---------- */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    background: rgba(7, 20, 48, 0.45);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 4px;
+    border-radius: 6px;
+  }
+  .tab {
+    border: 1px solid transparent;
+    background: transparent;
+    color: #dbe6fb;
+    padding: 7px 13px;
+    border-radius: 4px;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .tab.active {
+    background: #ffffff;
+    color: var(--navy);
+    border-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+  .tab-count {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #dc2626;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+  .tab.active .tab-count {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+  }
+
+  /* ---------- Layout Wrapper ---------- */
+  .wrap {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 18px 24px 64px;
+  }
+
+  /* ---------- Sticky Controls Bar ---------- */
+  .controls {
+    position: sticky;
+    top: 10px;
+    z-index: 30;
+    background: var(--paper);
+    border: 1px solid var(--hair);
+    border-top: 2px solid var(--navy);
+    border-radius: 4px;
+    box-shadow: 0 4px 14px rgba(18, 46, 102, 0.07);
+    padding: 12px 16px;
+    margin-bottom: 20px;
+  }
+  .controls.hidden { display: none; }
+  .ctrl-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+  .ctrl-row + .ctrl-row {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--hair-2);
+  }
+
+  .label {
+    font-family: var(--sans);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-right: 4px;
+    white-space: nowrap;
+  }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .chip {
+    border: 1px solid var(--hair);
+    background: var(--paper);
+    color: var(--ink);
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-family: var(--sans);
+    font-size: 0.76rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .chip:hover { border-color: var(--navy); background: var(--tint); }
+  .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .chip.day-active { background: var(--navy); color: #fff; border-color: var(--navy); font-weight: 600; }
+  .chip.danger { border-color: #fca5a5; color: var(--conflict-fg); }
+  .chip.danger.active { background: var(--conflict-bd); color: #fff; border-color: var(--conflict-bd); }
+  .chip.warn { border-color: #fcd34d; color: var(--gap-fg); }
+  .chip.warn.active { background: var(--gap-bd); color: #fff; border-color: var(--gap-bd); }
+
+  .search {
+    flex: 1 1 200px;
+    max-width: 290px;
+    background: var(--tint);
+    border: 1px solid var(--hair);
+    color: var(--ink);
+    border-radius: 3px;
+    padding: 5px 11px;
+    font-family: var(--sans);
+    font-size: 0.8rem;
+  }
+  .search:focus { outline: none; background: #fff; border-color: var(--navy); }
+
+  .btn {
+    border: 1px solid var(--navy);
+    background: var(--paper);
+    color: var(--navy);
+    padding: 5px 11px;
+    border-radius: 3px;
+    font-family: var(--sans);
+    font-size: 0.71rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .btn:hover { background: var(--navy); color: #fff; }
+  .btn--primary { background: var(--navy); color: #fff; }
+  .btn--primary:hover { background: var(--navy-deep); }
+
+  .stats {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--slate);
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- Editorial Paper Panels ---------- */
+  .paper-sheet {
+    background: var(--paper);
+    border: 1px solid var(--hair-2);
+    border-top: 2px solid var(--navy);
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(18, 46, 102, 0.04);
+    overflow: hidden;
+  }
+  .paper-sheet + .paper-sheet { margin-top: 18px; }
+  .paper-sheet__head {
+    background: var(--tint);
+    border-bottom: 1px solid var(--hair-2);
+    padding: 11px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .paper-sheet__title {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 0;
+  }
+  .paper-sheet__meta {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    color: var(--slate);
+    letter-spacing: 0.04em;
+  }
+
+  /* ---------- Status Badges & Pills ---------- */
+  .badge {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 3px;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+  .b-conflict { background: var(--conflict-bg); color: var(--conflict-fg); border-color: #fca5a5; }
+  .b-unassigned { background: var(--gap-bg); color: var(--gap-fg); border-color: #fcd34d; }
+  .b-clarify { background: var(--clarify-bg); color: var(--clarify-fg); border-color: #bfdbfe; }
+  .b-ok { background: var(--ok-bg); color: var(--ok-fg); border-color: #bbf7d0; }
+
+  .day-tag {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 0.67rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: var(--tint);
+    color: var(--navy);
+    border: 1px solid var(--hair);
+    white-space: nowrap;
+    font-variant-numeric: lining-nums;
+  }
+  .day-tag.d-thu { background: #f3f0ff; color: #4c1d95; border-color: #ddd6fe; }
+  .day-tag.d-fri { background: #eef3fc; color: #122e66; border-color: #bfdbfe; }
+  .day-tag.d-sat { background: #ecfeff; color: #155e75; border-color: #a5f3fc; }
+  .day-tag.d-sun { background: #fefce8; color: #854d0e; border-color: #fde047; }
+  .day-tag.d-mon { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+  .day-tag.d-tue { background: #f8fafc; color: #475569; border-color: #cbd5e1; }
+
+  .time-mono {
+    font-family: var(--sans);
+    font-weight: 600;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums lining-nums;
+    white-space: nowrap;
+    font-size: 0.8rem;
+  }
+
+  .pill {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 1px 7px;
+    margin: 0 5px 2px 0;
+    border-radius: 3px;
+    background: var(--tint);
+    border: 1px solid var(--hair);
+    color: var(--navy);
+    white-space: nowrap;
+  }
+  .pill.hl { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .pill.miss { background: var(--gap-bg); color: var(--gap-fg); border-color: #f59e0b; }
+
+  /* ---------- Booktabs Master Table ---------- */
+  .sheet-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.bt {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+    min-width: 1080px;
+  }
+  table.bt th {
+    background: var(--paper);
+    color: var(--navy);
+    text-align: left;
+    padding: 10px 11px;
+    border-bottom: 1.5px solid var(--navy);
+    font-family: var(--sans);
+    font-size: 0.67rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    vertical-align: top;
+  }
+  table.bt td {
+    padding: 10px 11px;
+    border-bottom: 1px solid var(--hair-2);
+    vertical-align: top;
+    background: var(--paper);
+  }
+  table.bt tbody tr:nth-child(even) td { background: #fbfcfe; }
+  table.bt tbody tr:hover td { background: var(--navy-soft); }
+  table.bt tbody tr.done-row td { opacity: 0.48; text-decoration: line-through; }
+  table.bt tbody tr.row-conflict td:first-child { box-shadow: inset 4px 0 0 var(--conflict-bd); }
+  table.bt tbody tr.row-unassigned td:first-child { box-shadow: inset 4px 0 0 var(--gap-bd); }
+  table.bt tbody tr.row-clarify td:first-child { box-shadow: inset 4px 0 0 var(--clarify-bd); }
+  table.bt tbody tr.row-ok td:first-child { box-shadow: inset 4px 0 0 var(--ok-bd); }
+
+  .act-title {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 0.93rem;
+    color: var(--navy);
+    line-height: 1.25;
+  }
+  .act-sub {
+    font-size: 0.75rem;
+    color: var(--slate);
+    margin-top: 2px;
+  }
+
+  .col-filter {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    background: var(--tint);
+    color: var(--ink);
+    border: 1px solid var(--hair);
+    border-radius: 3px;
+    padding: 3px 5px;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  /* ---------- Crew Matrix ---------- */
+  table.matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.74rem;
+    min-width: 1650px;
+  }
+  table.matrix th {
+    background: var(--navy);
+    color: #fff;
+    padding: 9px 7px;
+    border: 1px solid rgba(255,255,255,0.16);
+    font-family: var(--sans);
+    font-size: 0.67rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-align: center;
+    white-space: nowrap;
+  }
+  table.matrix th:first-child, table.matrix td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    text-align: left;
+    min-width: 220px;
+  }
+  table.matrix td:first-child {
+    background: var(--tint);
+    border-right: 1.5px solid var(--navy);
+  }
+  table.matrix td {
+    padding: 7px 8px;
+    border: 1px solid var(--hair-2);
+    vertical-align: top;
+    background: var(--paper);
+    max-width: 165px;
+  }
+  table.matrix td.cell-active { background: var(--navy-soft); color: var(--ink); font-weight: 500; }
+  table.matrix td.cell-conflict { background: var(--conflict-bg); color: var(--conflict-fg); font-weight: 600; }
+  table.matrix td.cell-unassigned { background: var(--gap-bg); color: var(--gap-fg); font-weight: 600; }
+  table.matrix td.cell-empty { color: var(--hair); text-align: center; }
+
+  /* ---------- Summary Strip ---------- */
+  .summary-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .stat-card {
+    background: var(--paper);
+    border: 1px solid var(--hair-2);
+    border-top: 2px solid var(--navy);
+    border-radius: 4px;
+    padding: 12px 14px;
+  }
+  .stat-card--conflict { border-top-color: var(--conflict-bd); background: #fffafa; }
+  .stat-card--gap { border-top-color: var(--gap-bd); background: #fffdf5; }
+  .stat-card--ok { border-top-color: var(--ok-bd); background: #f9fefb; }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.1;
+    font-variant-numeric: lining-nums;
+  }
+  .stat-lbl {
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-top: 4px;
+  }
+
+  /* ---------- Personal & Venue Cards ---------- */
+  .timeline { display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--hair-2);
+    border-left: 4px solid var(--navy);
+    border-radius: 4px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 4px rgba(18, 46, 102, 0.04);
+  }
+  .card.conflict { border-left-color: var(--conflict-bd); }
+  .card.unassigned { border-left-color: var(--gap-bd); }
+  .card.clarify { border-left-color: var(--clarify-bd); }
+  .card.ok { border-left-color: var(--ok-bd); }
+  .card.done { opacity: 0.5; }
+
+  .card-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 7px;
+  }
+  .venue-inline {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--slate);
+  }
+  .card-title {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.06rem;
+    color: var(--navy);
+    margin: 0 0 9px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    line-height: 1.25;
+  }
+  input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--navy);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .roles { display: flex; flex-direction: column; gap: 5px; margin-bottom: 6px; }
+  .role-row {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    font-size: 0.84rem;
+    padding: 6px 10px;
+    border-radius: 3px;
+    background: var(--tint);
+    border: 1px solid var(--hair-2);
+  }
+  .role-row.highlight {
+    background: var(--navy-soft);
+    border-color: var(--navy);
+    font-weight: 600;
+  }
+  .person-tag {
+    font-family: var(--sans);
+    font-weight: 600;
+    min-width: 128px;
+    color: var(--navy);
+    flex-shrink: 0;
+    font-size: 0.8rem;
+  }
+  .person-tag.missing { color: var(--gap-fg); }
+
+  .flag {
+    font-size: 0.8rem;
+    padding: 8px 11px;
+    border-radius: 3px;
+    margin-top: 8px;
+    border-left: 3px solid var(--navy);
+    background: var(--tint);
+    color: var(--ink);
+  }
+  .flag.conflict { background: var(--conflict-bg); color: var(--conflict-fg); border-left-color: var(--conflict-bd); }
+  .flag.unassigned { background: var(--gap-bg); color: var(--gap-fg); border-left-color: var(--gap-bd); }
+  .flag.clarify { background: var(--clarify-bg); color: var(--clarify-fg); border-left-color: var(--clarify-bd); }
+  .flag.ok { background: var(--ok-bg); color: var(--ok-fg); border-left-color: var(--ok-bd); }
+
+  .venue-body { padding: 14px 16px; background: var(--canvas); }
+
+  /* ---------- Issues, Clashes & SOP Tab ---------- */
+  .audit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 14px;
+    padding: 16px;
+  }
+  .issue-card {
+    background: var(--paper);
+    border: 1px solid var(--hair-2);
+    border-left: 4px solid var(--navy);
+    border-radius: 4px;
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .issue-card.sev-clash { border-left-color: var(--conflict-bd); }
+  .issue-card.sev-gap { border-left-color: var(--gap-bd); }
+  .issue-card.sev-clarify { border-left-color: var(--clarify-bd); }
+  .issue-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .issue-title {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 2px 0 0;
+    line-height: 1.25;
+  }
+  .issue-body {
+    font-size: 0.82rem;
+    color: var(--ink);
+    line-height: 1.48;
+  }
+  .issue-body strong { color: var(--navy); }
+  .issue-action {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--hair-2);
+    font-size: 0.76rem;
+    color: var(--slate);
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .owner-pill {
+    font-family: var(--sans);
+    font-size: 0.67rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--navy);
+    background: var(--navy-soft);
+    padding: 2px 7px;
+    border-radius: 3px;
+  }
+
+  .sop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+    padding: 16px;
+  }
+  .sop-box {
+    background: var(--tint);
+    border: 1px solid var(--hair-2);
+    border-top: 2px solid var(--navy);
+    border-radius: 4px;
+    padding: 14px 16px;
+  }
+  .sop-box h4 {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 0 0 8px;
+  }
+  .sop-box ol, .sop-box ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+  .sop-box li + li { margin-top: 4px; }
+
+  .contacts-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+  .contacts-table th {
+    text-align: left;
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--navy);
+    padding: 8px 12px;
+    border-bottom: 1.5px solid var(--navy);
+  }
+  .contacts-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--hair-2);
+    vertical-align: top;
+  }
+
+  .empty { text-align: center; padding: 40px; font-family: var(--serif); font-style: italic; color: var(--slate); }
+
+  footer {
+    max-width: 1400px;
+    margin: 28px auto 0;
+    padding: 14px 24px 32px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--slate);
+    border-top: 1px solid var(--hair);
+  }
+
+  /* ---------- Mobile Responsive ---------- */
+  @media (max-width: 768px) {
+    .hero-inner { padding: 14px 14px 12px; gap: 10px; }
+    .brand-title { font-size: 1.35rem; }
+    .hero-sub { font-size: 0.82rem; }
+    .tabs { width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { flex: 0 0 auto; padding: 6px 10px; font-size: 0.74rem; white-space: nowrap; }
+    .wrap { padding: 12px 12px 48px; }
+    .controls { position: static; padding: 10px 12px; }
+    .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; padding-bottom: 2px; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip { flex: 0 0 auto; }
+    .search { max-width: 100%; flex: 1 1 100%; }
+    .summary-strip { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .role-row { flex-direction: column; gap: 2px; }
+    .person-tag { min-width: 0; }
+    .audit-grid, .sop-grid { grid-template-columns: 1fr; padding: 12px; }
+  }
+
+  @media print {
+    .controls, .tabs, .btn { display: none !important; }
+    body { background: #fff !important; }
+    .hero { background: var(--navy) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card, .paper-sheet, .issue-card, .sop-box { box-shadow: none !important; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-kicker">
+        <span class="kicker-tag">17–22 December 2026</span>
+        <span class="kicker-tag">Xiamen University Malaysia · PHYSC Ops</span>
+        <span class="kicker-tag kicker-tag--alert" id="heroAlertTag">Audit Active</span>
+      </div>
+      <h1 class="brand-title">5th XMU Symposium <i>on</i> Light–Matter Interactions — Master Ops</h1>
+      <div class="hero-sub">Live volunteer &amp; coordinator run-sheet cross-checked against the Shift Roster, Ops Briefing Doc, and Delegate Booklet. Filter by day, person, venue, or audit status.</div>
+    </div>
+    <nav class="tabs" id="viewTabs">
+      <button class="tab active" data-view="excel">Master Table</button>
+      <button class="tab" data-view="matrix">Crew Matrix</button>
+      <button class="tab" data-view="personal">Personal View</button>
+      <button class="tab" data-view="venue">Venue View</button>
+      <button class="tab" data-view="audit">Clashes &amp; Audit <span class="tab-count" id="auditBadge">14</span></button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="controls" id="filterBar">
+    <div class="ctrl-row">
+      <span class="label">Day</span>
+      <div class="chips" id="dayChips"></div>
+      <span class="label" style="margin-left:10px;" id="primaryFilterLabel">Person</span>
+      <div class="chips" id="primaryChips"></div>
+    </div>
+    <div class="ctrl-row">
+      <span class="label">Status</span>
+      <div class="chips" id="statusChips"></div>
+      <input id="searchBox" class="search" type="search" placeholder="Search shift, person, venue, clash..." />
+      <button class="btn" id="exportCsvBtn">CSV</button>
+      <button class="btn btn--primary" id="downloadHtmlBtn">Download HTML</button>
+      <button class="btn" id="printBtn">Print</button>
+      <div class="stats" id="stats"></div>
+    </div>
+  </div>
+
+  <main id="app"></main>
+</div>
+
+<footer>
+  <span>5TH XMU SYMPOSIUM ON LIGHT–MATTER INTERACTIONS IN NANOSTRUCTURES · XMUM PHYSICS DEPT &amp; PHYSC</span>
+  <span>CAMPUS SECURITY: +60 19-348 9999 / +60 19-295 9998 · DR. KELVIN OOI: +60 18-258 4875 · MAHAADHEV: +60 12-203 0744 · HX: +60 16-435 4793</span>
+</footer>
+
+<script>
+const BLOCKS = [
+  /* ==================== THU 17 DEC ==================== */
+  {
+    id: "T17-01",
+    day: "Thu 17 Dec",
+    dayCode: "d-thu",
+    start: "12:00",
+    end: "16:00",
+    title: "KLIA Terminal 1 Airport Meet & Greet",
+    subtitle: "Fetch Kelvin's postgrads to T1 at 12:00; stay until 16:00 (after fetching Zhang Jun)",
+    venueGroup: "KLIA Airport",
+    venue: "KLIA Terminal 1 (Exit Terminal & E-Hailing Level)",
+    status: "clarify",
+    flag: "DOC-ONLY (not in Shift Roster): Confirm names & phone numbers of Kelvin's postgraduates, whether any arrivals use KLIA T2, and return transport after 16:00. Placard is with HX.",
+    roles: [
+      { person: "HX", task: "Airport PIC: fetch Kelvin's postgrads to T1 at 12:00; bring XMUM/Conference placard; stay until 16:00 (after Zhang Jun)" },
+      { person: "Kelvin's Postgrads", task: "2-person Meet & Greet protocol: 1 at Exit Terminal (install Grab / taxi counter), 1 at E-Hailing Level (guide Grab booking; warn against touts)" }
+    ]
+  },
+  {
+    id: "T17-02",
+    day: "Thu 17 Dec",
+    dayCode: "d-thu",
+    start: "13:00",
+    end: "14:00",
+    title: "Xiamen China Delegates Bus Transfer",
+    subtitle: "Direct 13:00 Xiamen delegates to charter bus driver Mr. Ayob (017-3062843)",
+    venueGroup: "KLIA Airport",
+    venue: "KLIA Terminal 1 → Charter Bus",
+    status: "clarify",
+    flag: "DOC-ONLY: Cross-check flight list ('马校会议厦大老师航班信息20261215-更新(1)(1)-bus arrangement.xlsx' & 'D4_XMUMAirportTransfer2026'). Confirm coach bay with Mr. Ayob.",
+    roles: [
+      { person: "HX", task: "Coordinate 13:00 Xiamen China delegates arrival & hand over to bus driver Mr. Ayob (017-3062843)" },
+      { person: "Kelvin's Postgrads", task: "Assist escorting delegates to charter bus" }
+    ]
+  },
+  {
+    id: "T17-03",
+    day: "Thu 17 Dec",
+    dayCode: "d-thu",
+    start: "14:00",
+    end: "15:00",
+    title: "Venue Setup: A3 Ground Floor, A3-827 & Banners",
+    subtitle: "Gather latest 14:00 at A3 GF · PAMO workers arrive 14:30 with tables & chairs (Sheet: 13:00–15:00)",
+    venueGroup: "A3 Ground Floor",
+    venue: "A3 GF & Outside A3-827 (Hotel: no setup)",
+    status: "ok",
+    flag: "Prep remarks: PAMO arrives 14:30 with tables & chairs; arrange per floor plan & Fariza's PAMO list; place 1 banquet table outside A3-827; collect banners/bunting stands from Dr. Siti.",
+    roles: [
+      { person: "Mahaadhev", task: "Lead A3 GF arrangement when PAMO workers arrive at 14:30 with tables & chairs; liaise on floor plan & Fariza's PAMO list" },
+      { person: "Hasan", task: "Gather latest 14:00 at A3 GF; arrange tables/chairs w/ PAMO; place 1 banquet table outside A3-827; banners from Dr. Siti" },
+      { person: "Xu Yaxuan", task: "Gather latest 14:00 at A3 GF; arrange tables/chairs w/ PAMO; place 1 banquet table outside A3-827; banners from Dr. Siti" }
+    ]
+  },
+  {
+    id: "T17-04",
+    day: "Thu 17 Dec",
+    dayCode: "d-thu",
+    start: "14:00",
+    end: "18:00",
+    title: "Hotel-Area Early Registration & Kit Collection",
+    subtitle: "Check payment status against printed IAEC Room Booking Form & liaise with hotel counter",
+    venueGroup: "IAEC Hotel / Lobby",
+    venue: "IAEC Hotel Lobby",
+    status: "ok",
+    flag: "Print 'IAEC Room Booking Form - XMU SLMI2026 - Update 15-12-26.xlsx' before 14:00. SOP: Underpaid → hotel counter knows, ask delegate to pay accordingly; Overpaid → refund processed later.",
+    roles: [
+      { person: "Mahaadhev", task: "Hotel PIC (14:00–18:00)" },
+      { person: "Chin Yun Ten", task: "Set up registration table; check each delegate's payment status against printed table; liaise w/ hotel counter; kit collection" },
+      { person: "Thurston Foo", task: "Set up registration table; check each delegate's payment status against printed table; liaise w/ hotel counter; kit collection" }
+    ]
+  },
+
+  /* ==================== FRI 18 DEC ==================== */
+  {
+    id: "F18-01",
+    day: "Fri 18 Dec",
+    dayCode: "d-fri",
+    start: "08:00",
+    end: "13:00",
+    title: "Registration Desk, Kits & Booklet QR",
+    subtitle: "Booklet: Registration opens 09:30 · Morning coffee break 10:00 at A3 GF",
+    venueGroup: "A3 Ground Floor",
+    venue: "A3 GF Registration Desk",
+    status: "ok",
+    flag: "08:00–09:30 is desk prep & early arrivals. Give XMUM bags, pens & nametags; display booklet QR & website (photonics.xmu.edu.cn). Note: Salina works 10h straight (08:00–18:00) — ensure lunch rotation.",
+    roles: [
+      { person: "Salina", task: "A3 GF Registration desk: verify form, issue nametags, XMUM bags & pens; show booklet QR" },
+      { person: "Steven Raylan", task: "A3 GF Registration desk: verify form, issue nametags, XMUM bags & pens; show booklet QR" }
+    ]
+  },
+  {
+    id: "F18-02",
+    day: "Fri 18 Dec",
+    dayCode: "d-fri",
+    start: "08:00",
+    end: "13:00",
+    title: "IAEC Lobby Check-In, Invoices & Receipts",
+    subtitle: "Same hotel payment & counter liaison procedure as Thursday",
+    venueGroup: "IAEC Hotel / Lobby",
+    venue: "IAEC Hotel Lobby",
+    status: "ok",
+    flag: "SOP: Underpaid → hotel counter knows, ask delegate to pay accordingly; Overpaid → refund later. Provide printed IAEC Room Booking Table.",
+    roles: [
+      { person: "Xu Yaxuan", task: "Assist hotel check-in, check payment status against room booking table, invoices & receipts, liaise w/ hotel counter" }
+    ]
+  },
+  {
+    id: "F18-03",
+    day: "Fri 18 Dec",
+    dayCode: "d-fri",
+    start: "10:30",
+    end: "13:00",
+    title: "Morning Standby & Photography (A3 GF Registration & Food)",
+    subtitle: "Morning is registration & food/coffee at A3 GF (Opening Ceremony is 14:30) — standby on A3 GF",
+    venueGroup: "A3 Ground Floor",
+    venue: "A3 Ground Floor (Registration & Dining Area)",
+    status: "ok",
+    flag: "Confirmed: Morning only has registration & food service at A3 GF (participants gather there). Standby at A3 GF to assist delegates and capture registration, food & crowd photos.",
+    roles: [
+      { person: "Shiloh Kiu", task: "Standby at A3 GF during registration & morning food service; guide delegates & support desk" },
+      { person: "Zhou Yanghan", task: "Standby at A3 GF during registration & morning food service; guide delegates & support desk" },
+      { person: "Wang Jian", task: "Photographer [own camera]: A3 GF registration table, morning food/coffee & delegate candids" }
+    ]
+  },
+  {
+    id: "F18-04",
+    day: "Fri 18 Dec",
+    dayCode: "d-fri",
+    start: "13:00",
+    end: "18:00",
+    title: "Afternoon Registration Desk (A3 GF)",
+    subtitle: "Booklet: Coffee break 16:15–16:45 at A3 GF",
+    venueGroup: "A3 Ground Floor",
+    venue: "A3 GF Registration Desk",
+    status: "ok",
+    flag: "Remark: External group using A3 GF after 16:00 — keep registration desk & 16:15 coffee break area tidy. Confirm leftover kit handover at 18:00.",
+    roles: [
+      { person: "Nie Ziqi", task: "A3 GF Registration desk (13:00–18:00): verify forms, issue kits & display booklet QR" }
+    ]
+  },
+  {
+    id: "F18-05",
+    day: "Fri 18 Dec",
+    dayCode: "d-fri",
+    start: "13:00",
+    end: "18:00",
+    title: "Afternoon IAEC Lobby Check-In, Invoices & Receipts",
+    subtitle: "Hotel check-in, invoices & receipts at IAEC Lobby",
+    venueGroup: "IAEC Hotel / Lobby",
+    venue: "IAEC Hotel Lobby",
+    status: "clarify",
+    flag: "Pending: Christina's student helper details (ID, phone, bank info) still to be collected.",
+    roles: [
+      { person: "Christina", task: "IAEC Lobby check-in, invoices & receipts (helper details pending)" }
+    ]
+  },
+  {
+    id: "F18-06",
+    day: "Fri 18 Dec",
+    dayCode: "d-fri",
+    start: "13:00",
+    end: "18:00",
+    title: "A3 Ground Floor & Lift Ushering",
+    subtitle: "Guide delegates from A3 GF lifts to A3-620 for 14:30 Opening & Sessions 1–2",
+    venueGroup: "A3 Ground Floor",
+    venue: "A3 GF & Lifts",
+    status: "ok",
+    flag: "Remark: External group using A3 GF after 16:00 — keep lift lobby and 16:15–16:45 coffee break path clear.",
+    roles: [
+      { person: "See Keng Terk", task: "Station at A3 GF & lifts; direct delegates to 6F A3-620; manage crowd flow during 16:15 coffee break" }
+    ]
+  },
+  {
+    id: "F18-07",
+    day: "Fri 18 Dec",
+    dayCode: "d-fri",
+    start: "13:00",
+    end: "18:00",
+    title: "Opening Ceremony (14:30), Session 1 (15:00) & Session 2 (16:45)",
+    subtitle: "Booklet: Opening + Group Photo 14:30–15:00 · Session 1 15:00–16:15 · Session 2 16:45–18:00",
+    venueGroup: "A3-620 Conference Hall",
+    venue: "A3-620 (6F) + A3-827 (8F)",
+    status: "clarify",
+    flag: "Check: (1) No 8F Forum Usher assigned on Fri PM despite photographer scope mentioning A3-827 — confirm if Forum runs Fri PM. (2) Salina works 10h straight (AM+PM) — coordinate lunch break.",
+    roles: [
+      { person: "Salina", task: "Hall Usher A3-620 (1 inside for water/restroom, 1 outside for latecomers) — 10h total day" },
+      { person: "Hasan", task: "Hall Usher A3-620 (1 inside for water/restroom, 1 outside for latecomers)" },
+      { person: "Liang Xi", task: "Photographer [own camera]: Opening Ceremony, Group Photo, Sessions 1–2 at A3-620 + A3-827" }
+    ]
+  },
+  {
+    id: "F18-08",
+    day: "Fri 18 Dec",
+    dayCode: "d-fri",
+    start: "18:30",
+    end: "21:00",
+    title: "Conference Banquet (Fri Workers Invited as Guests)",
+    subtitle: "Booklet: 18:30 at IAEC · Volunteers who work on Fri 18 Dec are invited (not on duty)",
+    venueGroup: "IAEC Hotel / Lobby",
+    venue: "IAEC Banquet Hall",
+    status: "clarify",
+    flag: "Confirm final seat count with Dr. Kelvin (11 unique volunteers work on Fri 18 Dec). Confirm whether leftover registration kits are brought to IAEC.",
+    roles: [
+      { person: "Salina", task: "Banquet guest (Fri worker)" },
+      { person: "Steven Raylan", task: "Banquet guest (Fri worker)" },
+      { person: "Xu Yaxuan", task: "Banquet guest (Fri worker)" },
+      { person: "Shiloh Kiu", task: "Banquet guest (Fri worker)" },
+      { person: "Zhou Yanghan", task: "Banquet guest (Fri worker)" },
+      { person: "Wang Jian", task: "Banquet guest (Fri worker)" },
+      { person: "Nie Ziqi", task: "Banquet guest (Fri worker)" },
+      { person: "Christina", task: "Banquet guest (Fri worker)" },
+      { person: "See Keng Terk", task: "Banquet guest (Fri worker)" },
+      { person: "Hasan", task: "Banquet guest (Fri worker)" },
+      { person: "Liang Xi", task: "Banquet guest (Fri worker)" }
+    ]
+  },
+
+  /* ==================== SAT 19 DEC ==================== */
+  {
+    id: "S19-01",
+    day: "Sat 19 Dec",
+    dayCode: "d-sat",
+    start: "08:00",
+    end: "13:00",
+    title: "IAEC Lobby Check-In, Invoices & Receipts",
+    subtitle: "Final scheduled IAEC hotel lobby shift",
+    venueGroup: "IAEC Hotel / Lobby",
+    venue: "IAEC Hotel Lobby",
+    status: "ok",
+    flag: "Confirm no IAEC Lobby coverage is needed after Sat 13:00. Note: Salina works 10h straight again (AM IAEC + PM A3-620).",
+    roles: [
+      { person: "Salina", task: "Hotel check-in, invoices & receipts at IAEC Lobby" }
+    ]
+  },
+  {
+    id: "S19-02",
+    day: "Sat 19 Dec",
+    dayCode: "d-sat",
+    start: "08:00",
+    end: "13:00",
+    title: "Morning Sessions 3 (09:00) & 4 (10:45) + Buffet Lunch (12:00)",
+    subtitle: "Booklet: Session 3 09:00–10:15 · Coffee 10:15–10:45 · Session 4 10:45–12:00 · Lunch 12:00–14:30",
+    venueGroup: "A3-620 Conference Hall",
+    venue: "A3-620 (6F) & A3 GF",
+    status: "unassigned",
+    flag: "OPEN PHOTOGRAPHER SLOT: No photographer assigned for Sat 19 AM (08:00–13:00, A3-620 + A3-827)! Assign backup or confirm university photographer covers morning.",
+    roles: [
+      { person: "See Keng Terk", task: "Floor Usher at A3 GF & lifts; guide delegates to 6F & 12:00 A3 GF buffet lunch" },
+      { person: "Liu Yanming", task: "Hall Usher at A3-620 (Sessions 3–4)" },
+      { person: "Chen Boxin", task: "Hall Usher at A3-620 (Sessions 3–4)" },
+      { person: "Unassigned", task: "Photographer [own camera] — A3-620 + A3-827 (OPEN)" }
+    ]
+  },
+  {
+    id: "S19-03",
+    day: "Sat 19 Dec",
+    dayCode: "d-sat",
+    start: "08:00",
+    end: "13:00",
+    title: "Excellent Engineers Forum (8th Floor)",
+    subtitle: "A3-827 Forum Hall & A3-819 Forum Lunch",
+    venueGroup: "A3-827 / A3-819 (8F Forum)",
+    venue: "8th Floor: A3-827 / A3-819",
+    status: "clarify",
+    flag: "UNRESOLVED SHEET NOTE: 'ZHANG YIPENG <= ask if he can liaise with main campus, Prof Wang student?' Confirm liaison role and confirm whether Forum ends at 13:00 (no 8F usher on Sat PM or Sun).",
+    roles: [
+      { person: "Zhang Yipeng", task: "Forum Usher at 8F A3-827 / A3-819; clarify main-campus liaison role" }
+    ]
+  },
+  {
+    id: "S19-04",
+    day: "Sat 19 Dec",
+    dayCode: "d-sat",
+    start: "13:00",
+    end: "18:00",
+    title: "Sessions 5 (14:30) & 6 (16:00) + Poster Board Setup (14:30)",
+    subtitle: "Booklet: Session 5 14:30–15:45 · Coffee 15:45–16:00 · Session 6 16:00–17:00 · Poster 17:00–18:20",
+    venueGroup: "A3-620 Conference Hall",
+    venue: "A3-620 (6F) & A3 GF (Poster stands from Lab 5)",
+    status: "clarify",
+    flag: "Confirm poster stand manpower: Steven Raylan to tear down A3 GF lunch & set up poster boards from Lab 5 straight after lunch at 14:30 (w/ Dr. Siti) — check if extra hands needed. Michael Antonius confirmed for photography.",
+    roles: [
+      { person: "Salina", task: "Hall Usher at A3-620 (Sessions 5–6) — 10h total day" },
+      { person: "Hasan", task: "Hall Usher at A3-620 (Sessions 5–6)" },
+      { person: "Steven Raylan", task: "Floor Usher A3 GF + move poster stands from Lab 5 & set up poster session from 14:30 (confirm w/ Dr. Siti)" },
+      { person: "Michael Antonius", task: "Photographer [own camera] at A3-620 (confirmed)" }
+    ]
+  },
+  {
+    id: "S19-05",
+    day: "Sat 19 Dec",
+    dayCode: "d-sat",
+    start: "17:00",
+    end: "20:30",
+    title: "Poster Session & Saturday Dinner",
+    subtitle: "Booklet: Poster Session 17:00–18:20, Dinner 18:30 · Michael Antonius covering photography",
+    venueGroup: "A3 Ground Floor",
+    venue: "A3 Ground Floor",
+    status: "ok",
+    flag: "Confirmed: Michael Antonius will cover Poster Session photography. Note: Booklet starts Poster Session at 17:00 (Zhang Yipeng's Sheet shift is 18:00–20:30).",
+    roles: [
+      { person: "Michael Antonius", task: "Photographer [own camera] — A3 GF Poster Session (17:00–18:20) & Dinner" },
+      { person: "Zhang Yipeng", task: "Poster helper at A3 GF (Sheet: 18:00–20:30)" }
+    ]
+  },
+
+  /* ==================== SUN 20 DEC ==================== */
+  {
+    id: "S20-01",
+    day: "Sun 20 Dec",
+    dayCode: "d-sun",
+    start: "08:00",
+    end: "13:00",
+    title: "Morning Sessions 7 (09:00) & 8 (10:45) + Buffet Lunch (12:00)",
+    subtitle: "Booklet: Session 7 09:00–10:15 · Coffee 10:15–10:45 · Session 8 10:45–12:00 · Lunch 12:00–14:30",
+    venueGroup: "A3-620 Conference Hall",
+    venue: "A3-620 (6F) & A3 GF",
+    status: "ok",
+    flag: "Michael Antonius confirmed for photography (Sessions 7–8).",
+    roles: [
+      { person: "See Keng Terk", task: "Floor Usher at A3 GF & lifts" },
+      { person: "Chin Yun Ten", task: "Hall Usher at A3-620 (Sessions 7–8)" },
+      { person: "Thurston Foo", task: "Hall Usher at A3-620 (Sessions 7–8)" },
+      { person: "Michael Antonius", task: "Photographer [own camera] at A3-620 (confirmed)" }
+    ]
+  },
+  {
+    id: "S20-02",
+    day: "Sun 20 Dec",
+    dayCode: "d-sun",
+    start: "13:00",
+    end: "18:00",
+    title: "Session 9 (14:30), Award Ceremony & Closing Remarks (16:30–17:00)",
+    subtitle: "Booklet: Session 9 14:30–16:10 · Coffee 16:10–16:30 · Awards & Closing 16:30–17:00",
+    venueGroup: "A3-620 Conference Hall",
+    venue: "A3-620 (6F) & A3 GF",
+    status: "unassigned",
+    flag: "CRITICAL GAP: No photographer assigned for Session 9, Award Ceremony, Closing Remarks & Closing Group Photo! Ask Michael Antonius to stay for PM or recruit a photographer urgently.",
+    roles: [
+      { person: "Chen Boxin", task: "Floor Usher at A3 GF" },
+      { person: "Hasan", task: "Hall Usher at A3-620 (Session 9 + Award Ceremony & Closing)" },
+      { person: "Liu Yanming", task: "Hall Usher at A3-620 (Session 9 + Award Ceremony & Closing)" },
+      { person: "Unassigned", task: "Photographer [own camera] — Closing Ceremony, Awards & Group Photo (OPEN — CRITICAL)" }
+    ]
+  },
+  {
+    id: "S20-03",
+    day: "Sun 20 Dec",
+    dayCode: "d-sun",
+    start: "17:30",
+    end: "19:30",
+    title: "Venue Teardown (Sequenced Around 18:00 Dinner)",
+    subtitle: "Phase 1 (17:30–18:30): A3-620 & A3-827 · Phase 2 (18:30–19:30): A3 GF banners/desk, then dining area after Dinner",
+    venueGroup: "A3 Ground Floor",
+    venue: "A3-620, A3-827 & A3 GF",
+    status: "ok",
+    flag: "Sequenced around 18:00 Sunday Dinner at A3 GF: (1) Clear A3-620 & A3-827 first (17:30–18:30); (2) Pack A3 GF registration desk & banners quietly without disturbing diners; (3) Clear remaining A3 GF items once delegates finish dinner.",
+    roles: [
+      { person: "Chin Yun Ten", task: "Phase 1 (17:30–18:30): Teardown A3-620 & A3-827 · Phase 2: Pack A3 GF desk/banners quietly; clear dining area after 18:00 Dinner" },
+      { person: "Thurston Foo", task: "Phase 1 (17:30–18:30): Teardown A3-620 & A3-827 · Phase 2: Pack A3 GF desk/banners quietly; clear dining area after 18:00 Dinner" }
+    ]
+  },
+
+  /* ==================== MON 21 DEC & TUE 22 DEC ==================== */
+  {
+    id: "M21-01",
+    day: "Mon 21 Dec",
+    dayCode: "d-mon",
+    start: "07:00",
+    end: "09:00",
+    title: "Conference Tour Check-In & Coach Boarding",
+    subtitle: "Booklet: Meet at XMUM 08:30 (Pickup point TBC) · Tour Coordinator: Ms Yap (+60 13-364 3511)",
+    venueGroup: "Putrajaya & KL Tour",
+    venue: "XMUM Coach Pickup Point (TBC)",
+    status: "clarify",
+    flag: "PICKUP POINT & REPORT TIME TBC: Booklet says 08:30 meet & depart, while Sheet starts Hasan at 07:00 (90 min early). Confirm exact pickup location, participant list & report time with Ms Yap.",
+    roles: [
+      { person: "Hasan", task: "Crowd guiding, tour departure check-in & coach boarding (leaves after coach departs)" }
+    ]
+  },
+  {
+    id: "M21-02",
+    day: "Mon 21 Dec",
+    dayCode: "d-mon",
+    start: "07:30",
+    end: "20:00",
+    title: "Full-Day Putrajaya & KL Conference Tour Photography",
+    subtitle: "Sheet: 07:30–18:00 (paid) · Booklet: 08:30–20:00 est. (Putrajaya, Batu Caves, Royal Selangor, KLCC)",
+    venueGroup: "Putrajaya & KL Tour",
+    venue: "Putrajaya & Kuala Lumpur (K.E. Travel & Tours)",
+    status: "unassigned",
+    flag: "CRITICAL GAP + DURATION MISMATCH: No tour photographer assigned! Booklet estimates return to XMUM at 20:00 (not 18:00 as on Sheet). Confirm paid hours (up to 12h), coach seat & lunch inclusion with Ms Yap / Dr. Kelvin.",
+    roles: [
+      { person: "Unassigned", task: "Photographer [own camera] — Full-day Putrajaya & KL tour, paid (OPEN)" }
+    ]
+  },
+  {
+    id: "T22-01",
+    day: "Tue 22 Dec",
+    dayCode: "d-tue",
+    start: "ALL DAY",
+    end: "DEPART",
+    title: "Delegate Departures to KLIA",
+    subtitle: "Booklet: Departure (Transfer TBC) · 0 student volunteers currently scheduled",
+    venueGroup: "KLIA Airport",
+    venue: "IAEC / XMUM → KLIA",
+    status: "clarify",
+    flag: "Confirm with Dr. Kelvin that no student volunteers are needed for Tue 22 Dec airport transfers.",
+    roles: [
+      { person: "Unassigned", task: "No volunteers rostered (confirm none required)" }
+    ]
+  }
+];
+
+const AUDIT_ITEMS = [
+  {
+    id: "AUD-01",
+    severity: "gap",
+    badge: "3 Open Photo Slots",
+    day: "Sat 19 – Mon 21",
+    title: "Three Photography Shifts Still Unassigned",
+    body: "<strong>Unassigned (no photographer yet):</strong> (1) <strong>Sat 19 AM</strong> 08:00–13:00 (Sessions 3–4 + Forum), (2) <strong>Sun 20 PM</strong> 13:00–18:00 (Closing Ceremony, Awards &amp; Group Photo!), (3) <strong>Mon 21</strong> Full-day Tour.<br><em>Resolved:</em> <strong>Michael Antonius</strong> is confirmed for Sat 19 PM, Sat 19 EV Poster Session, and Sun 20 AM.",
+    action: "Ask Michael Antonius if he can extend into Sun 20 PM Closing, and confirm whether XMUM university photographer covers Sat AM or Mon Tour.",
+    owner: "HX / Dr. Kelvin"
+  },
+  {
+    id: "AUD-02",
+    severity: "gap",
+    badge: "Doc-Only / Gaps",
+    day: "Thu 17 Dec",
+    title: "Airport Meet & Greet Missing from Shift Roster & Postgrads Unnamed",
+    body: "<strong>Google Doc</strong> assigns <strong>HX</strong> to fetch 'Kelvin's postgraduates' to KLIA T1 at 12:00 (staying until 16:00 after Zhang Jun) and direct 13:00 Xiamen delegates to Mr. Ayob (017-3062843). None of this appears on the Shift Roster.",
+    action: "Get names & phone numbers of Kelvin's postgraduates, confirm T1 vs T2 arrivals, and confirm return transport to XMUM after 16:00.",
+    owner: "HX / Dr. Kelvin"
+  },
+  {
+    id: "AUD-03",
+    severity: "clarify",
+    badge: "Info Pending",
+    day: "Fri 18 Dec",
+    title: "Christina's Student Helper Details Pending",
+    body: "<strong>Christina</strong> is rostered for Fri 18 PM IAEC Lobby (13:00–18:00), but her student helper details (full name, student ID, phone, and bank details for payment) are still pending and not yet in <em>Student_Helper_Details_Photonics_Symposium_2026.xlsx</em>.",
+    action: "Collect Christina's student & bank details for timesheet/claim submission.",
+    owner: "Mahaadhev / HX"
+  },
+  {
+    id: "AUD-04",
+    severity: "clarify",
+    badge: "Needs Confirmation",
+    day: "Sat 19 Dec",
+    title: "Poster Stand Logistics (Lab 5 → A3 GF at 14:30) — 1 Person Enough?",
+    body: "<strong>Shift Roster (R18)</strong> asks: <em>'Steven Raylan <= can we ask him to teardown A3 and setup poster session (after lunch 14:30 straight setup, poster stand at Lab 5, already with Siti)'</em>. Moving poster stands from Lab 5 to A3 GF is a multi-person job.",
+    action: "Confirm with Steven Raylan & Dr. Siti, and assign 1–2 extra hands to carry poster stands.",
+    owner: "Mahaadhev / Dr. Siti"
+  },
+  {
+    id: "AUD-05",
+    severity: "clarify",
+    badge: "Needs Confirmation",
+    day: "Sat 19 Dec",
+    title: "Zhang Yipeng Main-Campus Liaison & Forum End Time (8F A3-827)",
+    body: "<strong>Shift Roster (R16)</strong> asks: <em>'ZHANG YIPENG <= ask if he can liaise with main campus, Prof Wang student?'</em> Also, there is no 8F Forum Usher on Fri PM, Sat PM, or Sun — confirm Excellent Engineers Forum only runs Sat 19 AM.",
+    action: "Check with Zhang Yipeng & Dr. Kelvin on Forum hours and main-campus liaison duties.",
+    owner: "HX / Dr. Kelvin"
+  },
+  {
+    id: "AUD-06",
+    severity: "clarify",
+    badge: "Time & Venue TBC",
+    day: "Mon 21 Dec",
+    title: "Tour Pickup Point TBC & Return Time Mismatch (18:00 vs 20:00)",
+    body: "<strong>Booklet (p. 8)</strong> lists coach meet at <strong>08:30</strong> (pickup point <strong>TBC</strong>) and estimated return at <strong>20:00</strong>. <strong>Shift Roster</strong> schedules Hasan at <strong>07:00–09:00</strong> (90 min before departure) and Tour Photographer at <strong>07:30–18:00</strong>.",
+    action: "Confirm exact XMUM pickup spot, Hasan's actual report time, and tour photographer's paid hours & bus seat with Ms Yap (+60 13-364 3511).",
+    owner: "Ms Yap / HX"
+  },
+  {
+    id: "AUD-07",
+    severity: "clarify",
+    badge: "Fatigue & Welfare",
+    day: "Fri 18 & Sat 19",
+    title: "Salina Scheduled for Two Back-to-Back 10-Hour Days (Fri & Sat)",
+    body: "<strong>Salina Eng Ho Yin</strong> is rostered <strong>08:00–18:00</strong> on both Fri 18 Dec (A3 GF Reg + A3-620 Hall) and Sat 19 Dec (IAEC Lobby + A3-620 Hall) — 20 hours in 2 days.",
+    action: "Confirm Salina is comfortable with back-to-back 10h days and guarantee staggered lunch relief both days.",
+    owner: "Mahaadhev"
+  },
+  {
+    id: "AUD-08",
+    severity: "clarify",
+    badge: "Prep Checklist",
+    day: "Thu 17 – Fri 18",
+    title: "Pre-Event Printouts, Floor Plan, PAMO List & Banners",
+    body: "Outstanding pre-event deliverables noted in Sheet/Doc: (1) <strong>Print IAEC Room Booking Table</strong> for Chin Yun Ten, Thurston Foo & Xu Yaxuan before Thu 14:00. (2) <strong>A3 GF floor plan</strong> & <strong>Fariza's PAMO item list</strong>. (3) <strong>Banners/bunting stands</strong> pickup from Dr. Siti. (4) Remark: external group uses A3 GF after 16:00 on Friday.",
+    action: "Complete printouts & confirm PAMO/Dr. Siti handovers by Thu 17 Dec 12:00.",
+    owner: "Mahaadhev / HX"
+  },
+  {
+    id: "AUD-09",
+    severity: "clarify",
+    badge: "Incomplete Doc",
+    day: "Sat 19 – Tue 22",
+    title: "Google Doc Missing Sat–Tue Notes, Banquet Count & Tue 22 Departure Confirmation",
+    body: "The Google Doc currently ends midway through Fri 18 Dec (no briefing notes for Sat 19, Sun 20, or Mon 21). Also confirm: (1) Banquet seat count for Fri workers (up to 11), (2) leftover registration kit handover at Fri 18:00, and (3) zero volunteers needed for Tue 22 Dec departures.",
+    action: "Finalize Sat–Mon briefing notes and confirm banquet/departure details with Dr. Kelvin.",
+    owner: "HX / Dr. Kelvin"
+  }
+];
+
+const DAYS = ["All", "Thu 17 Dec", "Fri 18 Dec", "Sat 19 Dec", "Sun 20 Dec", "Mon 21 Dec", "Tue 22 Dec"];
+const PEOPLE = [
+  "All",
+  "HX",
+  "Mahaadhev",
+  "Hasan",
+  "Salina",
+  "Xu Yaxuan",
+  "Chin Yun Ten",
+  "Thurston Foo",
+  "Steven Raylan",
+  "See Keng Terk",
+  "Zhang Yipeng",
+  "Liu Yanming",
+  "Chen Boxin",
+  "Shiloh Kiu",
+  "Zhou Yanghan",
+  "Wang Jian",
+  "Liang Xi",
+  "Nie Ziqi",
+  "Christina",
+  "Michael Antonius",
+  "Kelvin's Postgrads",
+  "Unassigned"
+];
+const VENUES = [
+  "All",
+  "KLIA Airport",
+  "IAEC Hotel / Lobby",
+  "A3 Ground Floor",
+  "A3-620 Conference Hall",
+  "A3-827 / A3-819 (8F Forum)",
+  "Putrajaya & KL Tour"
+];
+const STATUSES = [
+  { id: "all", label: "All" },
+  { id: "conflict", label: "Clashes", cls: "danger" },
+  { id: "unassigned", label: "Unassigned", cls: "warn" },
+  { id: "clarify", label: "Clarify" },
+  { id: "ok", label: "Confirmed" }
+];
+const BADGE_LABEL = { conflict: "Clash", unassigned: "Unassigned", clarify: "Clarify", ok: "Confirmed" };
+
+let activeView = (window.innerWidth <= 768) ? "personal" : "excel";
+let activeDay = "All";
+let activePerson = "All";
+let activeVenue = "All";
+let activeStatus = "all";
+let query = "";
+
+let doneMap = {};
+try {
+  doneMap = JSON.parse(window.localStorage.getItem("slmi2026_ops_done_v1") || "{}");
+} catch (e) {
+  doneMap = {};
+}
+
+function saveDone(id, val) {
+  doneMap[id] = val;
+  try {
+    window.localStorage.setItem("slmi2026_ops_done_v1", JSON.stringify(doneMap));
+  } catch (e) {}
+}
+
+function getFilteredBlocks() {
+  const q = query.trim().toLowerCase();
+  return BLOCKS.filter(b => {
+    if (activeDay !== "All" && b.day !== activeDay) return false;
+    if (activePerson !== "All" && !b.roles.some(r => r.person === activePerson)) return false;
+    if (activeVenue !== "All" && b.venueGroup !== activeVenue) return false;
+    if (activeStatus !== "all" && b.status !== activeStatus) return false;
+    if (q) {
+      const hay = `${b.id} ${b.day} ${b.start} ${b.end} ${b.title} ${b.subtitle} ${b.venue} ${b.venueGroup} ${b.flag} ${b.roles.map(r => r.person + " " + r.task).join(" ")}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderControls() {
+  const fb = document.getElementById("filterBar");
+  if (activeView === "audit") {
+    fb.classList.add("hidden");
+    return;
+  }
+  fb.classList.remove("hidden");
+
+  const dc = document.getElementById("dayChips");
+  dc.innerHTML = DAYS.map(d =>
+    `<button class="chip ${activeDay === d ? "day-active" : ""}" data-day="${d}">${d === "All" ? "All Days" : d.replace(" Dec", "")}</button>`
+  ).join("");
+  dc.querySelectorAll("button").forEach(btn => btn.onclick = () => { activeDay = btn.dataset.day; renderAll(); });
+
+  const lbl = document.getElementById("primaryFilterLabel");
+  const pc = document.getElementById("primaryChips");
+  if (activeView === "venue") {
+    lbl.textContent = "Venue";
+    pc.innerHTML = VENUES.map(v =>
+      `<button class="chip ${activeVenue === v ? "active" : ""}" data-venue="${v}">${v}</button>`
+    ).join("");
+    pc.querySelectorAll("button").forEach(btn => btn.onclick = () => { activeVenue = btn.dataset.venue; renderAll(); });
+  } else {
+    lbl.textContent = "Person";
+    pc.innerHTML = PEOPLE.map(p => {
+      const cls = p === "Unassigned" ? "warn" : "";
+      return `<button class="chip ${cls} ${activePerson === p ? "active" : ""}" data-person="${p}">${p}</button>`;
+    }).join("");
+    pc.querySelectorAll("button").forEach(btn => btn.onclick = () => { activePerson = btn.dataset.person; renderAll(); });
+  }
+
+  const sc = document.getElementById("statusChips");
+  sc.innerHTML = STATUSES.map(s =>
+    `<button class="chip ${s.cls || ""} ${activeStatus === s.id ? "active" : ""}" data-status="${s.id}">${s.label}</button>`
+  ).join("");
+  sc.querySelectorAll("button").forEach(btn => btn.onclick = () => { activeStatus = btn.dataset.status; renderAll(); });
+}
+
+function renderExcelView(blocks) {
+  const dayOpts = DAYS.map(d => `<option value="${d}" ${activeDay === d ? "selected" : ""}>${d}</option>`).join("");
+  const personOpts = PEOPLE.map(p => `<option value="${p}" ${activePerson === p ? "selected" : ""}>${p}</option>`).join("");
+  const venueOpts = VENUES.map(v => `<option value="${v}" ${activeVenue === v ? "selected" : ""}>${v}</option>`).join("");
+  const statusOpts = STATUSES.map(s => `<option value="${s.id}" ${activeStatus === s.id ? "selected" : ""}>${s.label}</option>`).join("");
+
+  const rows = blocks.map(b => {
+    const isDone = !!doneMap[b.id];
+    const crewHtml = b.roles.map(r => {
+      const cls = r.person === "Unassigned" ? "miss" : (activePerson !== "All" && r.person === activePerson ? "hl" : "");
+      return `<div style="margin-bottom:4px;"><span class="pill ${cls}">${r.person}</span> <span>${r.task}</span></div>`;
+    }).join("");
+    const flagColor = b.status === "conflict" ? "var(--conflict-fg)" : b.status === "unassigned" ? "var(--gap-fg)" : "var(--slate)";
+    return `
+      <tr class="row-${b.status} ${isDone ? "done-row" : ""}">
+        <td style="text-align:center;"><input type="checkbox" data-id="${b.id}" ${isDone ? "checked" : ""} /></td>
+        <td><span class="day-tag ${b.dayCode}">${b.day.replace(" Dec", "")}</span></td>
+        <td class="time-mono">${b.start}–${b.end}</td>
+        <td>
+          <div class="act-title">${b.title}</div>
+          <div class="act-sub">${b.subtitle}</div>
+        </td>
+        <td><strong>${b.venueGroup}</strong><div class="act-sub">${b.venue}</div></td>
+        <td>${crewHtml}</td>
+        <td><span class="badge b-${b.status}">${BADGE_LABEL[b.status]}</span></td>
+        <td style="font-size:0.79rem;font-weight:${b.status === "conflict" ? 600 : 400};color:${flagColor};">${b.flag || "—"}</td>
+      </tr>
+    `;
+  }).join("");
+
+  return `
+    <div class="paper-sheet">
+      <div class="paper-sheet__head">
+        <h2 class="paper-sheet__title">Master Operations Schedule — 17–22 December 2026</h2>
+        <span class="paper-sheet__meta">Sources: Shift Roster Sheet · Ops Briefing Doc · Delegate Booklet (MYT / UTC+8)</span>
+      </div>
+      <div class="sheet-scroll">
+        <table class="bt">
+          <thead>
+            <tr>
+              <th style="width:42px;text-align:center;">Done</th>
+              <th style="width:88px;">Day<select class="col-filter" id="colDay">${dayOpts}</select></th>
+              <th style="width:104px;">Time</th>
+              <th style="width:230px;">Activity &amp; Programme Context</th>
+              <th style="width:165px;">Venue<select class="col-filter" id="colVenue">${venueOpts}</select></th>
+              <th style="width:320px;">Assigned Crew &amp; Duties<select class="col-filter" id="colPerson">${personOpts}</select></th>
+              <th style="width:105px;">Status<select class="col-filter" id="colStatus">${statusOpts}</select></th>
+              <th>Flags / Action Needed</th>
+            </tr>
+          </thead>
+          <tbody>${rows || `<tr><td colspan="8" class="empty">No matching blocks.</td></tr>`}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderMatrixView(blocks) {
+  const cols = PEOPLE.filter(p => p !== "All");
+  const head = `<tr><th>Day · Time · Activity</th>${cols.map(c => `<th>${c}</th>`).join("")}</tr>`;
+  const body = blocks.map(b => {
+    const cells = cols.map(p => {
+      const match = b.roles.filter(r => r.person === p);
+      if (!match.length) return `<td class="cell-empty">·</td>`;
+      const txt = match.map(m => m.task).join("; ");
+      const cls = p === "Unassigned" ? "cell-unassigned" : (b.status === "conflict" ? "cell-conflict" : "cell-active");
+      return `<td class="${cls}">${txt}</td>`;
+    }).join("");
+    return `
+      <tr>
+        <td>
+          <div><span class="day-tag ${b.dayCode}">${b.day.replace(" Dec", "")}</span> <span class="time-mono">${b.start}–${b.end}</span></div>
+          <div style="font-family:var(--serif);font-weight:600;color:var(--navy);margin-top:3px;font-size:0.84rem;">${b.title}</div>
+          <div style="font-size:0.71rem;color:var(--slate);">${b.venueGroup}</div>
+        </td>
+        ${cells}
+      </tr>
+    `;
+  }).join("");
+
+  return `
+    <div class="paper-sheet">
+      <div class="paper-sheet__head">
+        <h2 class="paper-sheet__title">Crew Deployment Matrix — Who Is Where at Every Time Slot</h2>
+        <span class="paper-sheet__meta">Scroll horizontally to inspect all 21 crew columns · Red = Clash · Amber = Unassigned</span>
+      </div>
+      <div class="sheet-scroll">
+        <table class="matrix">
+          <thead>${head}</thead>
+          <tbody>${body || `<tr><td colspan="${cols.length + 1}" class="empty">No matching blocks.</td></tr>`}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderCardHtml(b) {
+  const isDone = !!doneMap[b.id];
+  const rolesHtml = b.roles.map(r => {
+    const hl = activePerson !== "All" && r.person === activePerson ? "highlight" : "";
+    const miss = r.person === "Unassigned" ? "missing" : "";
+    return `<div class="role-row ${hl}"><span class="person-tag ${miss}">${r.person}</span><span>${r.task}</span></div>`;
+  }).join("");
+  const flagHtml = b.flag ? `<div class="flag ${b.status}">${b.flag}</div>` : "";
+  return `
+    <div class="card ${b.status} ${isDone ? "done" : ""}">
+      <div class="card-top">
+        <div>
+          <span class="day-tag ${b.dayCode}">${b.day}</span>
+          <span class="time-mono" style="margin-left:6px;">${b.start} – ${b.end}</span>
+          <span class="venue-inline"> · ${b.venue}</span>
+        </div>
+        <span class="badge b-${b.status}">${BADGE_LABEL[b.status]}</span>
+      </div>
+      <div class="card-title">
+        <input type="checkbox" data-id="${b.id}" ${isDone ? "checked" : ""} />
+        <span>${b.title}</span>
+      </div>
+      <div class="act-sub" style="margin:-4px 0 9px 25px;">${b.subtitle}</div>
+      <div class="roles">${rolesHtml}</div>
+      ${flagHtml}
+    </div>
+  `;
+}
+
+function renderPersonalView(blocks) {
+  const clashes = blocks.filter(b => b.status === "conflict").length;
+  const gaps = blocks.filter(b => b.status === "unassigned").length;
+  const clarifies = blocks.filter(b => b.status === "clarify").length;
+  const doneCount = blocks.filter(b => doneMap[b.id]).length;
+  const who = activePerson === "All" ? "All Crew" : activePerson;
+
+  const summary = `
+    <div class="summary-strip">
+      <div class="stat-card"><div class="stat-num">${who}</div><div class="stat-lbl">Viewing Schedule For</div></div>
+      <div class="stat-card"><div class="stat-num">${blocks.length}</div><div class="stat-lbl">Scheduled Blocks</div></div>
+      <div class="stat-card stat-card--conflict"><div class="stat-num" style="color:${clashes ? "var(--conflict-fg)" : "var(--ok-fg)"}">${clashes}</div><div class="stat-lbl">Clashes</div></div>
+      <div class="stat-card stat-card--gap"><div class="stat-num" style="color:${gaps ? "var(--gap-fg)" : "var(--ok-fg)"}">${gaps}</div><div class="stat-lbl">Unassigned Gaps</div></div>
+      <div class="stat-card"><div class="stat-num">${clarifies}</div><div class="stat-lbl">To Clarify</div></div>
+      <div class="stat-card stat-card--ok"><div class="stat-num" style="color:var(--ok-fg)">${doneCount}/${blocks.length}</div><div class="stat-lbl">Completed</div></div>
+    </div>
+  `;
+  const cards = blocks.length
+    ? `<div class="timeline">${blocks.map(renderCardHtml).join("")}</div>`
+    : `<div class="empty">No shifts match this filter.</div>`;
+  return summary + cards;
+}
+
+function renderVenueView(blocks) {
+  if (!blocks.length) return `<div class="empty">No blocks match this venue filter.</div>`;
+  const groups = {};
+  blocks.forEach(b => {
+    if (!groups[b.venueGroup]) groups[b.venueGroup] = [];
+    groups[b.venueGroup].push(b);
+  });
+  return Object.entries(groups).map(([venueName, items]) => {
+    const issues = items.filter(i => i.status === "conflict" || i.status === "unassigned").length;
+    return `
+      <section class="paper-sheet">
+        <div class="paper-sheet__head">
+          <h2 class="paper-sheet__title">${venueName}</h2>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="paper-sheet__meta">${items.length} block${items.length > 1 ? "s" : ""}</span>
+            <span class="badge ${issues ? "b-conflict" : "b-ok"}">${issues ? `${issues} issue${issues > 1 ? "s" : ""}` : "Clear"}</span>
+          </div>
+        </div>
+        <div class="venue-body"><div class="timeline">${items.map(renderCardHtml).join("")}</div></div>
+      </section>
+    `;
+  }).join("");
+}
+
+function renderAuditView() {
+  const clashes = AUDIT_ITEMS.filter(x => x.severity === "clash");
+  const gaps = AUDIT_ITEMS.filter(x => x.severity === "gap");
+  const clarifies = AUDIT_ITEMS.filter(x => x.severity === "clarify");
+
+  const renderIssueCards = (items, sevClass, badgeClass) => items.map(it => `
+    <article class="issue-card ${sevClass}">
+      <div class="issue-head">
+        <span class="badge ${badgeClass}">${it.badge}</span>
+        <span class="day-tag">${it.day}</span>
+      </div>
+      <h3 class="issue-title">${it.title}</h3>
+      <div class="issue-body">${it.body}</div>
+      <div class="issue-action">
+        <span><strong>Next step:</strong> ${it.action}</span>
+        <span class="owner-pill">Ask: ${it.owner}</span>
+      </div>
+    </article>
+  `).join("");
+
+  const clashSection = clashes.length ? `
+    <section class="paper-sheet">
+      <div class="paper-sheet__head">
+        <h2 class="paper-sheet__title">Direct Clashes &amp; Schedule Contradictions</h2>
+        <span class="paper-sheet__meta">Must resolve before Thu 17 Dec 12:00</span>
+      </div>
+      <div class="audit-grid">${renderIssueCards(clashes, "sev-clash", "b-conflict")}</div>
+    </section>` : "";
+
+  return `
+    <div class="summary-strip">
+      <div class="stat-card stat-card--ok"><div class="stat-num" style="color:${clashes.length ? "var(--conflict-fg)" : "var(--ok-fg)"}">${clashes.length}</div><div class="stat-lbl">Direct Clashes</div></div>
+      <div class="stat-card stat-card--gap"><div class="stat-num" style="color:var(--gap-fg)">3 Photo</div><div class="stat-lbl">Unassigned Shifts (Sat AM · Sun PM · Mon)</div></div>
+      <div class="stat-card"><div class="stat-num">${clarifies.length}</div><div class="stat-lbl">Items Needing Clarification</div></div>
+      <div class="stat-card stat-card--ok"><div class="stat-num">3 Sources</div><div class="stat-lbl">Sheet · Doc · Booklet Cross-Checked</div></div>
+    </div>
+
+    ${clashSection}
+
+    <section class="paper-sheet">
+      <div class="paper-sheet__head">
+        <h2 class="paper-sheet__title">1. Open / Unassigned Coverage &amp; Missing Roster Entries</h2>
+        <span class="paper-sheet__meta">3 unassigned photographer shifts &amp; Thu Airport Meet &amp; Greet</span>
+      </div>
+      <div class="audit-grid">${renderIssueCards(gaps, "sev-gap", "b-unassigned")}</div>
+    </section>
+
+    <section class="paper-sheet">
+      <div class="paper-sheet__head">
+        <h2 class="paper-sheet__title">2. Operational Items Needing Clarification</h2>
+        <span class="paper-sheet__meta">Logistics, manpower, printouts &amp; welfare checks</span>
+      </div>
+      <div class="audit-grid">${renderIssueCards(clarifies, "sev-clarify", "b-clarify")}</div>
+    </section>
+
+    <section class="paper-sheet">
+      <div class="paper-sheet__head">
+        <h2 class="paper-sheet__title">3. Field SOPs &amp; Key Operational Contacts</h2>
+        <span class="paper-sheet__meta">Consolidated from Ops Briefing Doc &amp; Delegate Booklet</span>
+      </div>
+      <div class="sop-grid">
+        <div class="sop-box">
+          <h4>Airport Meet &amp; Greet Protocol (6 Steps)</h4>
+          <ol>
+            <li>Hold the <strong>XMUM / Conference placard</strong> (kept with HX) to identify yourself.</li>
+            <li><strong>Person 1</strong> stations at the <strong>Exit Terminal</strong> to meet arriving participants.</li>
+            <li>Ask participant to install the <strong>Grab</strong> app; if they prefer not to, direct them to the official <strong>taxi booking counter</strong>.</li>
+            <li>If using Grab, direct them down to the <strong>E-Hailing Level</strong> to meet Person 2.</li>
+            <li><strong>Person 2</strong> stations at the <strong>E-Hailing Level</strong> to greet them and teach them how to book Grab.</li>
+            <li>Remind all delegates: <strong>use only Grab or official taxi counter — never follow taxi touts</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="sop-box">
+          <h4>Hotel Registration &amp; Payment SOP (IAEC)</h4>
+          <ul>
+            <li>Reference document: <strong>IAEC Room Booking Form - XMU SLMI2026 - Update 15-12-26.xlsx</strong> (must be printed for desk!).</li>
+            <li>Verify each delegate against the printed table and check their payment status, then liaise with the IAEC hotel counter.</li>
+            <li><strong>Underpaid:</strong> No need to chase/remind — hotel counter already knows; simply ask the delegate to pay accordingly at the counter.</li>
+            <li><strong>Overpaid:</strong> Inform the delegate that their refund will be processed later.</li>
+          </ul>
+        </div>
+
+        <div class="sop-box">
+          <h4>A3 GF Registration &amp; Hall Usher SOP</h4>
+          <ul>
+            <li><strong>A3 GF Desk:</strong> Verify registration form, distribute <strong>nametag, XMUM bag &amp; pen</strong>; display the <strong>Booklet QR code</strong> and direct delegates to <em>photonics.xmu.edu.cn</em>.</li>
+            <li><strong>Hall Ushers (A3-620):</strong> Before talks, stand at lifts to guide delegates to 6F A3-620. During talks, <strong>1 stays inside</strong> (water refills, restroom directions) and <strong>1 stays outside</strong> (late arrivals).</li>
+            <li><strong>Campus Wi-Fi:</strong> <em>Staff / Staff-5G</em> (Pass: <strong>xmu10384</strong>) · IAEC: <em>XMU-IAEC</em>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="padding:0 16px 16px;overflow-x:auto;">
+        <table class="contacts-table">
+          <thead>
+            <tr><th>Contact</th><th>Role / Scope</th><th>Phone / Details</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Dr. Kelvin Ooi Jian Aun</strong></td><td>Organising Chair / Escalation</td><td>+60 18-258 4875 · kelvin.ooi@xmu.edu.my</td></tr>
+            <tr><td><strong>Mahaadhev</strong></td><td>Volunteer Coordinator · Thu Setup &amp; Hotel PIC</td><td>+60 12-203 0744</td></tr>
+            <tr><td><strong>Hung Xun (HX)</strong></td><td>Volunteer Coordinator · Thu Airport PIC</td><td>+60 16-435 4793</td></tr>
+            <tr><td><strong>Mr. Ayob</strong></td><td>Charter Bus Driver (Thu 13:00 Xiamen Delegates)</td><td>+60 17-306 2843</td></tr>
+            <tr><td><strong>Ms Yap</strong></td><td>Mon 21 Dec Conference Tour Coordinator</td><td>+60 13-364 3511</td></tr>
+            <tr><td><strong>XMUM Campus Security</strong></td><td>24-Hour Security / Weekend Room Access</td><td>+60 19-348 9999 / +60 19-295 9998</td></tr>
+            <tr><td><strong>IT / AV Support</strong></td><td>A3-620 Slides, Mics, Wi-Fi</td><td>+60 3-8800 6800 · it@xmu.edu.my</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  `;
+}
+
+function bindAppEvents() {
+  document.querySelectorAll('#app input[type="checkbox"]').forEach(cb => {
+    cb.onchange = () => { saveDone(cb.dataset.id, cb.checked); renderAll(); };
+  });
+  const cd = document.getElementById("colDay");
+  if (cd) cd.onchange = () => { activeDay = cd.value; renderAll(); };
+  const cv = document.getElementById("colVenue");
+  if (cv) cv.onchange = () => { activeVenue = cv.value; renderAll(); };
+  const cp = document.getElementById("colPerson");
+  if (cp) cp.onchange = () => { activePerson = cp.value; renderAll(); };
+  const cs = document.getElementById("colStatus");
+  if (cs) cs.onchange = () => { activeStatus = cs.value; renderAll(); };
+}
+
+function renderAll() {
+  renderControls();
+  const app = document.getElementById("app");
+  if (activeView === "audit") {
+    app.innerHTML = renderAuditView();
+    return;
+  }
+  const blocks = getFilteredBlocks();
+  document.getElementById("stats").textContent = `${blocks.length} / ${BLOCKS.length} BLOCKS`;
+  if (activeView === "excel") app.innerHTML = renderExcelView(blocks);
+  else if (activeView === "matrix") app.innerHTML = renderMatrixView(blocks);
+  else if (activeView === "personal") app.innerHTML = renderPersonalView(blocks);
+  else app.innerHTML = renderVenueView(blocks);
+  bindAppEvents();
+}
+
+document.getElementById("auditBadge").textContent = AUDIT_ITEMS.length;
+const clashCount = BLOCKS.filter(b => b.status === "conflict").length;
+const gapCount = BLOCKS.filter(b => b.status === "unassigned").length;
+document.getElementById("heroAlertTag").textContent = `${clashCount} Clashes · ${gapCount} Open Slots · ${AUDIT_ITEMS.length} Audit Items`;
+
+document.querySelectorAll("#viewTabs .tab").forEach(t => {
+  t.onclick = () => {
+    activeView = t.dataset.view;
+    document.querySelectorAll("#viewTabs .tab").forEach(x => x.classList.toggle("active", x === t));
+    renderAll();
+  };
+});
+
+let searchTimer = null;
+document.getElementById("searchBox").addEventListener("input", e => {
+  query = e.target.value;
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    if (activeView === "audit") return;
+    renderAll();
+  }, 120);
+});
+
+document.getElementById("printBtn").onclick = () => window.print();
+
+document.getElementById("downloadHtmlBtn").onclick = () => {
+  const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  const blob = new Blob([html], { type: "text/html;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "SLMI2026_Master_Ops_RunSheet.html";
+  a.click();
+  URL.revokeObjectURL(url);
+};
+
+document.getElementById("exportCsvBtn").onclick = () => {
+  const blocks = getFilteredBlocks();
+  const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const lines = [["ID", "Day", "Start", "End", "Activity", "Venue Group", "Venue", "Crew & Duties", "Status", "Flags", "Done"].map(esc).join(",")];
+  blocks.forEach(b => {
+    const crew = b.roles.map(r => `${r.person}: ${r.task}`).join(" | ");
+    lines.push([b.id, b.day, b.start, b.end, b.title, b.venueGroup, b.venue, crew, BADGE_LABEL[b.status], b.flag, doneMap[b.id] ? "Yes" : "No"].map(esc).join(","));
+  });
+  const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `SLMI2026_Ops_${activeView}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+};
+
+document.querySelectorAll("#viewTabs .tab").forEach(x => x.classList.toggle("active", x.dataset.view === activeView));
+renderAll();
+</script>
+</body>
+</html>
