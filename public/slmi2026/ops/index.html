@@ -174,9 +174,235 @@
 
   /* ---------- Layout Wrapper ---------- */
   .wrap {
-    max-width: 1400px;
+    max-width: 1560px;
     margin: 0 auto;
     padding: 18px 24px 64px;
+  }
+
+  /* ---------- Side-by-Side Shell (Ops + Official Booklet Event Flow) ---------- */
+  .ops-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 345px;
+    gap: 18px;
+    align-items: start;
+  }
+  .ops-shell.flow-hidden {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ops-shell.flow-hidden .flow-rail {
+    display: none;
+  }
+  .ops-main { min-width: 0; }
+
+  .flow-rail {
+    position: sticky;
+    top: 122px;
+    max-height: calc(100vh - 140px);
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    border: 1px solid var(--hair);
+    border-top: 2px solid var(--navy);
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(18, 46, 102, 0.05);
+    overflow: hidden;
+  }
+  .flow-rail__head {
+    background: var(--tint);
+    border-bottom: 1px solid var(--hair-2);
+    padding: 10px 14px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .flow-rail__title {
+    font-family: var(--serif);
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 0;
+  }
+  .flow-rail__sub {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+  .flow-rail__body {
+    overflow-y: auto;
+    padding: 12px 14px 18px;
+    flex: 1;
+  }
+
+  .flow-day {
+    margin-bottom: 16px;
+  }
+  .flow-day:last-child { margin-bottom: 0; }
+  .flow-day-head {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    border-bottom: 1.5px solid var(--navy);
+  }
+  .flow-day-num {
+    font-family: var(--serif);
+    font-size: 1.65rem;
+    font-weight: 400;
+    line-height: 0.85;
+    color: var(--navy);
+    font-variant-numeric: lining-nums;
+  }
+  .flow-day-meta .flow-day-lbl {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+  .flow-day-meta h4 {
+    margin: 1px 0 0;
+    font-family: var(--serif);
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.15;
+  }
+
+  .flow-brk {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 6px;
+    align-items: baseline;
+    padding: 4px 0;
+    font-size: 0.76rem;
+  }
+  .flow-brk.event .flow-what {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .flow-brk.event .flow-time {
+    color: var(--navy);
+    font-weight: 600;
+  }
+  .flow-time {
+    font-family: var(--sans);
+    font-size: 0.71rem;
+    color: var(--slate);
+    font-variant-numeric: tabular-nums lining-nums;
+    white-space: nowrap;
+  }
+  .flow-line {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    min-width: 0;
+  }
+  .flow-what {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.28;
+  }
+  .flow-dots {
+    flex: 1;
+    min-width: 10px;
+    border-bottom: 1px dotted var(--hair);
+    position: relative;
+    top: -3px;
+  }
+  .flow-where {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--slate);
+    white-space: nowrap;
+  }
+  .flow-note {
+    font-size: 0.71rem;
+    color: var(--slate);
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+
+  .flow-session {
+    border-top: 1px solid var(--navy);
+    margin: 9px 0 6px;
+    padding-top: 7px;
+  }
+  .flow-sess-head {
+    margin-bottom: 5px;
+  }
+  .flow-sess-meta {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--slate);
+    font-variant-numeric: tabular-nums;
+  }
+  .flow-sess-meta strong { color: var(--navy); }
+  .flow-sess-title {
+    font-family: var(--serif);
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 2px 0;
+    line-height: 1.22;
+  }
+  .flow-sess-chair {
+    font-size: 0.71rem;
+    color: var(--slate);
+    font-style: italic;
+  }
+  .flow-talk {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 6px;
+    padding: 4px 0;
+    border-top: 1px solid var(--hair-2);
+    font-size: 0.74rem;
+    line-height: 1.3;
+  }
+  .flow-talk-t {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+  }
+  .flow-talk-t small {
+    display: block;
+    font-size: 0.61rem;
+    font-weight: 400;
+    color: var(--mute);
+  }
+  .flow-talk-who {
+    font-size: 0.72rem;
+    color: var(--slate);
+  }
+  .flow-talk-who b { color: var(--navy); font-weight: 600; }
+  .flow-talk-title {
+    font-family: var(--serif);
+    font-size: 0.77rem;
+    color: var(--ink);
+    margin-top: 1px;
+  }
+
+  @media (max-width: 1120px) {
+    .ops-shell {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .flow-rail {
+      position: static;
+      max-height: 460px;
+      order: -1;
+    }
   }
 
   /* ---------- Sticky Controls Bar ---------- */
@@ -798,14 +1024,26 @@
       <span class="label">Status</span>
       <div class="chips" id="statusChips"></div>
       <input id="searchBox" class="search" type="search" placeholder="Search shift, person, venue, clash..." />
+      <button class="btn btn--primary" id="toggleFlowBtn">Event Flow: ON</button>
       <button class="btn" id="exportCsvBtn">CSV</button>
-      <button class="btn btn--primary" id="downloadHtmlBtn">Download HTML</button>
+      <button class="btn" id="downloadHtmlBtn">Download HTML</button>
       <button class="btn" id="printBtn">Print</button>
       <div class="stats" id="stats"></div>
     </div>
   </div>
 
-  <main id="app"></main>
+  <div class="ops-shell" id="opsShell">
+    <main class="ops-main" id="app"></main>
+    <aside class="flow-rail" id="flowRail" aria-label="Official Booklet Event Flow">
+      <div class="flow-rail__head">
+        <div>
+          <h2 class="flow-rail__title">Official Event Flow</h2>
+          <div class="flow-rail__sub" id="flowRailSub">Per Delegate Booklet · MYT</div>
+        </div>
+      </div>
+      <div class="flow-rail__body" id="flowRailBody"></div>
+    </aside>
+  </div>
 </div>
 
 <footer>
@@ -1365,6 +1603,176 @@ const STATUSES = [
 ];
 const BADGE_LABEL = { conflict: "Clash", unassigned: "Unassigned", clarify: "Clarify", ok: "Confirmed" };
 
+const BOOKLET_FLOW = [
+  {
+    day: "Thu 17 Dec",
+    num: "17",
+    label: "Arrival & Early Reg",
+    heading: "Thursday 17 December",
+    items: [
+      { type: "event", time: "14:00–18:00", what: "Arrival & Hotel-Area Registration", where: "IAEC area" }
+    ]
+  },
+  {
+    day: "Fri 18 Dec",
+    num: "18",
+    label: "Day One · Opening · Sessions 1–2",
+    heading: "Friday 18 December",
+    items: [
+      { type: "brk", time: "09:30", what: "Registration opens", where: "A3 GF" },
+      { type: "brk", time: "10:00", what: "Morning coffee break", where: "A3 GF" },
+      { type: "event", time: "14:30–15:00", what: "Opening Ceremony", where: "A3-620", note: "Remarks by Zhanghai Chen & Huiqiong Wang; group photo" },
+      {
+        type: "session", num: "1", time: "15:00–16:15", room: "A3-620",
+        title: "Quantum Photonics and Optical Probes of Materials",
+        chair: "Zhanghai Chen, Xiamen University",
+        talks: [
+          { time: "15:00", dur: "20′+5′", who: "Xifeng Ren", affil: "USTC", title: "Quantum Entangled Photon Sources with Nanophotonics" },
+          { time: "15:25", dur: "20′+5′", who: "Guoyong Xiang", affil: "USTC", title: "Trapping of Cold Atoms Using a Surface Evanescent-Wave Dipole Trap" },
+          { time: "15:50", dur: "20′+5′", who: "Jin-Cheng Zheng", affil: "XMU; XMUM", title: "Probing Matter with Light: X-Ray Scattering to Electronegativity Scale" }
+        ]
+      },
+      { type: "brk", time: "16:15–16:45", what: "Coffee break", where: "A3 GF" },
+      {
+        type: "session", num: "2", time: "16:45–18:00", room: "A3-620",
+        title: "Collective Excitations and Coherent Emission",
+        chair: "Biheng Liu, USTC",
+        talks: [
+          { time: "16:45", dur: "20′+5′", who: "Jun Zhang", affil: "IS-CAS", title: "Brillouin Light Scattering of Acoustic Phonons and Magnons in 2D Materials" },
+          { time: "17:10", dur: "20′+5′", who: "Hui Li", affil: "ECNU", title: "Ultrafast Manipulation of Polariton Condensates" },
+          { time: "17:35", dur: "20′+5′", who: "Qi-Tao Cao", affil: "Peking Univ.", title: "Supermode Microlaser Dynamics" }
+        ]
+      },
+      { type: "event", time: "18:30", what: "Conference Banquet", where: "IAEC" }
+    ]
+  },
+  {
+    day: "Sat 19 Dec",
+    num: "19",
+    label: "Day Two · Sessions 3–6 · Posters",
+    heading: "Saturday 19 December",
+    items: [
+      {
+        type: "session", num: "3", time: "09:00–10:15", room: "A3-620",
+        title: "Moiré Systems and Correlated Quantum States",
+        chair: "Shiwei Wu, Fudan University",
+        talks: [
+          { time: "09:00", dur: "20′+5′", who: "Wang Yao", affil: "HKU", title: "Cooperative Electrodynamics of Hybrid Moiré Excitons & Condensates" },
+          { time: "09:25", dur: "20′+5′", who: "Erfu Liu", affil: "Nanjing Univ.", title: "Optical Spectroscopy of Wigner Crystals in Monolayer & Moiré Semiconductors" },
+          { time: "09:50", dur: "20′+5′", who: "Hongyi Yu", affil: "SYSU", title: "Electronic Phonon Induced Magnetism in Moiré Mott-Wigner Crystals" }
+        ]
+      },
+      { type: "brk", time: "10:15–10:45", what: "Coffee break", where: "A3 GF" },
+      {
+        type: "session", num: "4", time: "10:45–12:00", room: "A3-620",
+        title: "Magnetism and Collective Excitations in 2D Materials",
+        chair: "Wang Yao, HKU",
+        talks: [
+          { time: "10:45", dur: "20′+5′", who: "Shiwei Wu", affil: "Fudan Univ.", title: "Switching of Magnetic Polymorphs in 2D Layered Antiferromagnets" },
+          { time: "11:10", dur: "20′+5′", who: "Xiaoze Liu", affil: "Wuhan Univ.", title: "Novel Magneto-Optics of Magnetic Excitons in 2D Semiconductors" },
+          { time: "11:35", dur: "20′+5′", who: "Qi Zhang", affil: "Nanjing Univ.", title: "Coherent Three-Wave Mixing of Collective Excitations in 2D Antiferromagnets" }
+        ]
+      },
+      { type: "event", time: "12:00–14:30", what: "Lunch break (Buffet)", where: "A3 GF" },
+      {
+        type: "session", num: "5", time: "14:30–15:45", room: "A3-620",
+        title: "Excitons and Polaritons",
+        chair: "Jin Liu, Sun Yat-sen University",
+        talks: [
+          { time: "14:30", dur: "20′+5′", who: "Sven Höfling", affil: "Würzburg", title: "Observation of 2D Kardar-Parisi-Zhang Universal Scaling" },
+          { time: "14:55", dur: "20′+5′", who: "Siying Peng", affil: "Westlake Univ.", title: "Nanophotonic Engineering of Light-Matter Interactions for Molecular Imaging" },
+          { time: "15:20", dur: "20′+5′", who: "Shaocong Hou", affil: "Wuhan Univ.", title: "Chiral Excitonic Materials and Spin Optoelectronic Devices" }
+        ]
+      },
+      { type: "brk", time: "15:45–16:00", what: "Coffee break", where: "A3 GF" },
+      {
+        type: "session", num: "6", time: "16:00–17:00", room: "A3-620",
+        title: "Quantum Electrodynamics and Exciton-Polariton Lasers",
+        chair: "Sven Höfling, University of Würzburg",
+        talks: [
+          { time: "16:00", dur: "15′+5′", who: "Jiantao Ma", affil: "SYSU", title: "Semiconductor Lattice QED with Topological Emitter-Photon Bound States" },
+          { time: "16:20", dur: "15′+5′", who: "Anuj Kumar Singh", affil: "Würzburg", title: "Cavity QED of Spin Defects in Hexagonal Boron Nitride" },
+          { time: "16:40", dur: "15′+5′", who: "Bangjie Song", affil: "Westlake Univ.", title: "Room-Temperature Chiral Exciton-Polariton Lasers (Visible to NIR)" }
+        ]
+      },
+      { type: "event", time: "17:00–18:20", what: "Poster Session", where: "A3 GF" },
+      { type: "event", time: "18:30", what: "Dinner", where: "A3 GF" }
+    ]
+  },
+  {
+    day: "Sun 20 Dec",
+    num: "20",
+    label: "Day Three · Sessions 7–9 · Closing",
+    heading: "Sunday 20 December",
+    items: [
+      {
+        type: "session", num: "7", time: "09:00–10:15", room: "A3-620",
+        title: "Exciton-Polariton Dynamics and Integrated Polaritonics",
+        chair: "Wenjing Liu, Peking University",
+        talks: [
+          { time: "09:00", dur: "20′+5′", who: "Jesús Zúñiga-Pérez", affil: "NTU", title: "Room-Temperature 2D-Materials Polaritonic Waveguides" },
+          { time: "09:25", dur: "20′+5′", who: "Zheng Sun", affil: "ECNU", title: "Ultrafast Valley Dynamics of Exciton-Polaritons in 2D Crystals" },
+          { time: "09:50", dur: "20′+5′", who: "Qing Zhang", affil: "Peking Univ.", title: "Ultrafast Polariton Transport & Reconfigurable Logic Gates in Perovskites" }
+        ]
+      },
+      { type: "brk", time: "10:15–10:45", what: "Coffee break", where: "A3 GF" },
+      {
+        type: "session", num: "8", time: "10:45–12:00", room: "A3-620",
+        title: "Microcavities, Photonic Structures and Optoelectronic Devices",
+        chair: "Jesús Zúñiga-Pérez, NTU",
+        talks: [
+          { time: "10:45", dur: "20′+5′", who: "Chunhua Dong", affil: "USTC", title: "Research on Microresonator Optical Frequency Combs" },
+          { time: "11:10", dur: "20′+5′", who: "Jun Yi", affil: "XMU", title: "Multilevel Control of Photonic Modes & Spectral Responses" },
+          { time: "11:35", dur: "20′+5′", who: "Yunan Gao", affil: "BJTU", title: "Pure-Blue Quantum Dot LEDs with Minimal Efficiency Roll-Off" }
+        ]
+      },
+      { type: "event", time: "12:00–14:30", what: "Lunch break (Buffet)", where: "A3 GF" },
+      {
+        type: "session", num: "9", time: "14:30–16:10", room: "A3-620",
+        title: "Interlayer Excitons and Correlated States in 2D Semiconductors",
+        chair: "Jun Zhang, IS-CAS",
+        talks: [
+          { time: "14:30", dur: "20′+5′", who: "Kaiqiang Lin", affil: "XMU", title: "Ferroelectric Interlayer Excitons with Programmable Dipoles in WSe₂" },
+          { time: "14:55", dur: "20′+5′", who: "Jie Gu", affil: "Fudan Univ.", title: "Intervalley Interlayer Exciton in TMD Multilayer System" },
+          { time: "15:20", dur: "20′+5′", who: "Jue Wang", affil: "HKUST", title: "Quantum Melting of an Electron Crystal at Ultralow Temperatures" },
+          { time: "15:45", dur: "20′+5′", who: "Shun Feng", affil: "Univ. of Macau", title: "Directional and Ambipolar Transport of Layer-Hybridized Trions" }
+        ]
+      },
+      { type: "brk", time: "16:10–16:30", what: "Coffee break", where: "A3 GF" },
+      { type: "event", time: "16:30–17:00", what: "Award Ceremony & Closing Remarks", where: "A3-620" },
+      { type: "event", time: "18:00", what: "Dinner", where: "A3 GF" }
+    ]
+  },
+  {
+    day: "Mon 21 Dec",
+    num: "21",
+    label: "Conference Tour · K.E. Travel (R1)",
+    heading: "Monday 21 December",
+    items: [
+      { type: "event", time: "08:30", what: "Meet at XMUM; coach departs", where: "Pickup TBC" },
+      { type: "brk", time: "09:00–09:45", what: "Putrajaya (Putra Mosque & lakeside)", where: "Stop" },
+      { type: "brk", time: "10:45–11:30", what: "Batu Caves", where: "Stop" },
+      { type: "brk", time: "11:50–12:30", what: "Royal Selangor Visitor Centre", where: "Stop" },
+      { type: "event", time: "13:00–14:30", what: "Buffet lunch at KL hotel", where: "Venue TBC" },
+      { type: "brk", time: "15:00–15:30", what: "Merdeka Square & Sultan Abdul Samad", where: "Stop" },
+      { type: "event", time: "16:00–18:30", what: "KLCC / Petronas Twin Towers", where: "Free time" },
+      { type: "brk", time: "18:30", what: "Depart KLCC for XMUM", where: "Coach" },
+      { type: "event", time: "20:00", what: "Estimated return to XMUM", where: "XMUM" }
+    ]
+  },
+  {
+    day: "Tue 22 Dec",
+    num: "22",
+    label: "Departure",
+    heading: "Tuesday 22 December",
+    items: [
+      { type: "event", time: "All Day", what: "Delegate Departures to KLIA", where: "Transfer TBC", note: "Allow extra travel time to KLIA" }
+    ]
+  }
+];
+
+let showEventFlow = true;
+
 let activeView = (window.innerWidth <= 768) ? "personal" : "excel";
 let activeDay = "All";
 let activePerson = "All";
@@ -1738,8 +2146,85 @@ function bindAppEvents() {
   if (cs) cs.onchange = () => { activeStatus = cs.value; renderAll(); };
 }
 
+function renderEventFlow() {
+  const shell = document.getElementById("opsShell");
+  const body = document.getElementById("flowRailBody");
+  const sub = document.getElementById("flowRailSub");
+  const btn = document.getElementById("toggleFlowBtn");
+
+  shell.classList.toggle("flow-hidden", !showEventFlow);
+  if (btn) {
+    btn.textContent = showEventFlow ? "Event Flow: ON" : "Event Flow: OFF";
+    btn.classList.toggle("btn--primary", showEventFlow);
+  }
+  if (!showEventFlow) return;
+
+  const daysToShow = (activeDay !== "All" && activeView !== "audit")
+    ? BOOKLET_FLOW.filter(d => d.day === activeDay)
+    : BOOKLET_FLOW;
+
+  sub.textContent = (activeDay !== "All" && activeView !== "audit")
+    ? `${activeDay} · Per Delegate Booklet`
+    : "17–22 Dec · Per Delegate Booklet";
+
+  body.innerHTML = daysToShow.map(d => {
+    const itemsHtml = d.items.map(it => {
+      if (it.type === "session") {
+        const talksHtml = it.talks.map(t => `
+          <div class="flow-talk">
+            <div class="flow-talk-t">${t.time}<small>${t.dur}</small></div>
+            <div>
+              <div class="flow-talk-who"><b>${t.who}</b> · ${t.affil}</div>
+              <div class="flow-talk-title">${t.title}</div>
+            </div>
+          </div>
+        `).join("");
+        return `
+          <div class="flow-session">
+            <div class="flow-sess-head">
+              <div class="flow-sess-meta"><strong>SESSION ${it.num}</strong> · ${it.time} · <strong>${it.room}</strong></div>
+              <div class="flow-sess-title">${it.title}</div>
+              <div class="flow-sess-chair">Chair: ${it.chair}</div>
+            </div>
+            ${talksHtml}
+          </div>
+        `;
+      }
+      const cls = it.type === "event" ? "flow-brk event" : "flow-brk";
+      const noteHtml = it.note ? `<div class="flow-note">${it.note}</div>` : "";
+      return `
+        <div class="${cls}">
+          <div class="flow-time">${it.time}</div>
+          <div>
+            <div class="flow-line">
+              <span class="flow-what">${it.what}</span>
+              <span class="flow-dots"></span>
+              <span class="flow-where">${it.where}</span>
+            </div>
+            ${noteHtml}
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    return `
+      <section class="flow-day">
+        <div class="flow-day-head">
+          <div class="flow-day-num">${d.num}</div>
+          <div class="flow-day-meta">
+            <div class="flow-day-lbl">${d.label}</div>
+            <h4>${d.heading}</h4>
+          </div>
+        </div>
+        ${itemsHtml}
+      </section>
+    `;
+  }).join("");
+}
+
 function renderAll() {
   renderControls();
+  renderEventFlow();
   const app = document.getElementById("app");
   if (activeView === "audit") {
     app.innerHTML = renderAuditView();
@@ -1777,6 +2262,10 @@ document.getElementById("searchBox").addEventListener("input", e => {
   }, 120);
 });
 
+document.getElementById("toggleFlowBtn").onclick = () => {
+  showEventFlow = !showEventFlow;
+  renderEventFlow();
+};
 document.getElementById("printBtn").onclick = () => window.print();
 
 document.getElementById("downloadHtmlBtn").onclick = () => {
