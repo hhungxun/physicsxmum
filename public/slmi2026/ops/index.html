@@ -1127,6 +1127,23 @@ const BLOCKS = [
 
   /* ==================== FRI 18 DEC ==================== */
   {
+    id: "F18-00",
+    day: "Fri 18 Dec",
+    dayCode: "d-fri",
+    start: "08:00",
+    end: "09:30",
+    title: "Morning Setup, Souvenirs, Tablecloths & Kit Packing",
+    subtitle: "Pre-registration setup before 09:30 opening · 13 tables, 6 souvenir boxes & delegate kits",
+    venueGroup: "A3 Ground Floor",
+    venue: "Lab → A3 GF & Mahaadhev's Car",
+    status: "ok",
+    flag: "Checklist (08:00–09:30): (1) Lab: get 6 boxes of souvenirs & bring to A3 GF. (2) Security guard: get red tablecloths & put on all 13 tables. (3) Mahaadhev's car: get collection kit materials & pack — [Collected] Blue XMUM bag (pen, A4 paper, booklet, brochure); bring lanyards & participation list paper; pack souvenirs (batik bag inside: mug + handkerchief).",
+    roles: [
+      { person: "Mahaadhev", task: "Provide collection kit materials from car; coordinate 6 souvenir boxes from Lab to A3 GF & red tablecloths from security guard" },
+      { person: "Salina", task: "A3 GF setup: put red tablecloths on all 13 tables; pack kits (blue XMUM bag w/ pen, A4 paper, booklet, brochure; lanyards & participation list; batik bag w/ mug + handkerchief)" }
+    ]
+  },
+  {
     id: "F18-01",
     day: "Fri 18 Dec",
     dayCode: "d-fri",
@@ -1139,8 +1156,23 @@ const BLOCKS = [
     status: "ok",
     flag: "08:00–09:30 is desk prep & early arrivals. Give XMUM bags, pens & nametags; display booklet QR & website (photonics.xmu.edu.cn). Note: Salina works 10h straight (08:00–18:00) — ensure lunch rotation.",
     roles: [
-      { person: "Salina", task: "A3 GF Registration desk: verify form, issue nametags, XMUM bags & pens; show booklet QR" },
-      { person: "Steven Raylan", task: "A3 GF Registration desk: verify form, issue nametags, XMUM bags & pens; show booklet QR" }
+      { person: "Salina", task: "A3 GF Registration desk: verify form, issue nametags, XMUM bags & pens; show booklet QR" }
+    ]
+  },
+  {
+    id: "F18-01b",
+    day: "Fri 18 Dec",
+    dayCode: "d-fri",
+    start: "09:00",
+    end: "13:00",
+    title: "Registration Desk, Kits & Booklet QR",
+    subtitle: "Booklet: Registration opens 09:30 · Morning coffee break 10:00 at A3 GF",
+    venueGroup: "A3 Ground Floor",
+    venue: "A3 GF Registration Desk",
+    status: "ok",
+    flag: "Joins Salina at 09:00 for registration opening (09:30). Give XMUM bags, pens & nametags; display booklet QR & website (photonics.xmu.edu.cn).",
+    roles: [
+      { person: "Steven Raylan", task: "A3 GF Registration desk (09:00–13:00): verify form, issue nametags, XMUM bags & pens; show booklet QR" }
     ]
   },
   {
@@ -1371,11 +1403,10 @@ const BLOCKS = [
     venueGroup: "A3-620 Conference Hall",
     venue: "A3-620 (6F) & A3 GF",
     status: "ok",
-    flag: "Michael Antonius confirmed for photography (Sessions 7–8).",
+    flag: "Michael Antonius confirmed for photography (Sessions 7–8). Zheng RuiChen (Ray) covering Hall Usher at A3-620 (Chin Yun Ten & Thurston Foo reassigned to Melaka Trip).",
     roles: [
       { person: "See Keng Terk", task: "Floor Usher at A3 GF & lifts" },
-      { person: "Chin Yun Ten", task: "Hall Usher at A3-620 (Sessions 7–8)" },
-      { person: "Thurston Foo", task: "Hall Usher at A3-620 (Sessions 7–8)" },
+      { person: "Zheng RuiChen (Ray)", task: "Hall Usher at A3-620 (Sessions 7–8) — covering for Chin Yun Ten & Thurston Foo (Melaka Trip)" },
       { person: "Michael Antonius", task: "Photographer [own camera] at A3-620 (confirmed)" }
     ]
   },
@@ -1409,10 +1440,26 @@ const BLOCKS = [
     venueGroup: "A3 Ground Floor",
     venue: "A3-620, A3-827 & A3 GF",
     status: "ok",
-    flag: "Sequenced around 18:00 Sunday Dinner at A3 GF: (1) Clear A3-620 & A3-827 first (17:30–18:30); (2) Pack A3 GF registration desk & banners quietly without disturbing diners; (3) Clear remaining A3 GF items once delegates finish dinner.",
+    flag: "Sequenced around 18:00 Sunday Dinner at A3 GF: (1) Clear A3-620 & A3-827 first (17:30–18:30); (2) Pack A3 GF registration desk & banners quietly without disturbing diners; (3) Clear remaining A3 GF items once delegates finish dinner. Zheng RuiChen (Ray) covering (Chin Yun Ten & Thurston Foo on Melaka Trip).",
     roles: [
-      { person: "Chin Yun Ten", task: "Phase 1 (17:30–18:30): Teardown A3-620 & A3-827 · Phase 2: Pack A3 GF desk/banners quietly; clear dining area after 18:00 Dinner" },
-      { person: "Thurston Foo", task: "Phase 1 (17:30–18:30): Teardown A3-620 & A3-827 · Phase 2: Pack A3 GF desk/banners quietly; clear dining area after 18:00 Dinner" }
+      { person: "Zheng RuiChen (Ray)", task: "Phase 1 (17:30–18:30): Teardown A3-620 & A3-827 · Phase 2: Pack A3 GF desk/banners quietly; clear dining area after 18:00 Dinner (covering for Chin Yun Ten & Thurston Foo)" }
+    ]
+  },
+  {
+    id: "S20-04",
+    day: "Sun 20 Dec",
+    dayCode: "d-sun",
+    start: "ALL DAY",
+    end: "TRIP",
+    title: "Melaka Trip",
+    subtitle: "Chin Yun Ten & Thurston Foo reassigned to Melaka Trip (Sunday A3-620 & Teardown covered by Zheng RuiChen (Ray))",
+    venueGroup: "Melaka Trip",
+    venue: "Melaka",
+    status: "ok",
+    flag: "All Sunday slots for Chin Yun Ten and Thurston Foo moved to Melaka Trip; Zheng RuiChen (Ray) covers their A3-620 Morning Usher and Evening Teardown shifts.",
+    roles: [
+      { person: "Chin Yun Ten", task: "Melaka Trip (all day)" },
+      { person: "Thurston Foo", task: "Melaka Trip (all day)" }
     ]
   },
 
@@ -1570,6 +1617,7 @@ const PEOPLE = [
   "Xu Yaxuan",
   "Chin Yun Ten",
   "Thurston Foo",
+  "Zheng RuiChen (Ray)",
   "Steven Raylan",
   "See Keng Terk",
   "Zhang Yipeng",
@@ -1592,7 +1640,8 @@ const VENUES = [
   "A3 Ground Floor",
   "A3-620 Conference Hall",
   "A3-827 / A3-819 (8F Forum)",
-  "Putrajaya & KL Tour"
+  "Putrajaya & KL Tour",
+  "Melaka Trip"
 ];
 const STATUSES = [
   { id: "all", label: "All" },
